@@ -7,7 +7,7 @@ export const site = {
   name: "Shikhar",
   fullName: "Shikhar Dubey",
   title: "AI/ML Researcher",
-  affiliation: "M.Tech (Research), Computer Science and Engineering — IIT Mandi",
+  affiliation: "PhD, Computer Science and Engineering — IIT Mandi · Advisor: Dr. Parimala Kancharla",
   location: "India",
   // TODO: set once deployed, e.g. "https://shikhar.dev"
   url: "https://shikhar2004-prog.github.io/portfolio",
@@ -17,7 +17,7 @@ export const site = {
   description:
     "AI/ML researcher at IIT Mandi working on OCR verification, document intelligence, graph neural networks, multimodal AI and medical imaging.",
   intro:
-    "I am an M.Tech (Research) student in Computer Science and Engineering at IIT Mandi. My work centres on making document recognition systems verifiable and reliable, using graph neural networks, weak supervision and statistical guarantees, and on trustworthy multimodal and medical AI. My research has earned a Best Paper Award at the BHASHA Workshop (AACL-IJCNLP 2025).",
+    "I am a PhD student in Computer Science and Engineering at IIT Mandi, working under Dr. Parimala Kancharla. My work centres on making document recognition systems verifiable and reliable, using graph neural networks, weak supervision and statistical guarantees, and on trustworthy multimodal and medical AI. My research has earned a Best Paper Award at the BHASHA Workshop (AACL-IJCNLP 2025).",
 
   // ----- Contact & social (fill these in) -----
   email: "s24130@students.iitmandi.ac.in",
