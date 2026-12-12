@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, X, Layers } from "lucide-react";
+import { ArrowUpRight, X, Layers, Play } from "lucide-react";
 import { Section, Reveal, StatusBadge, Tag, LinkChip, Todo, spot } from "./ui";
 import { projects } from "@/content/projects";
 import { publications } from "@/content/publications";
@@ -79,12 +79,32 @@ export function Projects() {
                 <button onClick={() => setSel(p)} className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
                   Read details <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                 </button>
-                <LinkChip href={p.github} label="GitHub" icon={<GithubGlyph />}>GitHub</LinkChip>
+                <div className="flex items-center gap-2">
+                  {p.demo && <a href={`#demo-${p.id}`} className="inline-flex items-center gap-1.5 rounded-lg border border-accent/50 px-2.5 py-1 text-xs font-medium text-accent hover:bg-accent/10"><Play className="h-3.5 w-3.5" aria-hidden />Live demo</a>}
+                  <LinkChip href={p.github} label="GitHub" icon={<GithubGlyph />}>GitHub</LinkChip>
+                </div>
               </div>
             </article>
           </Reveal>
         ))}
       </div>
+      {projects.filter((p) => p.demo).map((p) => (
+        <Reveal key={`demo-${p.id}`}>
+          <div id={`demo-${p.id}`} className="card mt-5 scroll-mt-24 overflow-hidden p-5 sm:p-7">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 className="flex items-center gap-2 text-xl font-semibold tracking-tight"><Play className="h-5 w-5 text-accent" aria-hidden />{p.demo!.title}</h3>
+                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">{p.demo!.description}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <a href={p.demo!.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-accent/50 px-3 py-1.5 text-sm font-medium text-accent hover:bg-accent/10">Open full demo <ArrowUpRight className="h-4 w-4" aria-hidden /></a>
+                {p.demo!.video && <a href={p.demo!.video} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-sm text-muted hover:text-fg">Demo video (2.5 min)</a>}
+              </div>
+            </div>
+            <iframe src={p.demo!.url} title={p.demo!.title} loading="lazy" className="mt-5 h-[78svh] min-h-[560px] w-full rounded-xl border border-line bg-white" />
+          </div>
+        </Reveal>
+      ))}
       <div className={cn("mt-5 grid gap-5 sm:grid-cols-2", rest.length > 2 ? "lg:grid-cols-3" : "")}>
         {rest.map((p, i) => (
           <Reveal key={p.id} delay={i * 0.06} className="h-full">

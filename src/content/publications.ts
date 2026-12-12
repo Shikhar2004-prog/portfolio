@@ -13,7 +13,9 @@ export const publications: Publication[] = [
     areas: ["OCR", "Document Intelligence", "Graph Neural Networks"],
     abstract:
       "Formulates OCR verification as testing whether a claim is the locally optimal explanation of its image among OCR-plausible counterfactual strings, using render-normalised evidence from frozen TrOCR and PARSeq and a label-free pretrained relation-aware GNN. Best average macro-F1 (0.954) across FUNSD, CORD, SROIE, IAM and IIIT5K with 25 labelled words per class.",
-    pdf: "", doi: "", code: "",
+    pdf: "https://github.com/Shikhar2004-prog/LOCUS-OCR-Verification/blob/main/accepted_paper/LOCUS_accepted_paper.pdf",
+    doi: "",
+    code: "https://github.com/Shikhar2004-prog/LOCUS-OCR-Verification",
     featured: true,
     projectId: "locus",
   },

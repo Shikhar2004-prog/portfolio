@@ -51,4 +51,6 @@ export interface Project {
   results: { label: string; value: string }[];
   github: string;
   paperId?: string;
+  /** Interactive demo bundled in /public (iframe + link) and optional video */
+  demo?: { url: string; video?: string; title: string; description: string };
 }

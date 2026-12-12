@@ -23,7 +23,14 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "PyTorch", "GATv2", "TrOCR", "PARSeq"],
     results: [{ label: "Average macro-F1", value: "0.954" }, { label: "Labelled words per class", value: "25" }, { label: "Datasets", value: "5" }],
-    github: "",
+    github: "https://github.com/Shikhar2004-prog/LOCUS-OCR-Verification",
+    demo: {
+      url: "/portfolio/demos/locus/index.html",
+      video: "/portfolio/demos/locus/LOCUS_demo.mp4",
+      title: "LOCUS live demo",
+      description:
+        "The real outputs of the CORD-trained LOCUS model (k = 25) on three synthetic pages: a degraded invoice, a faded receipt and an insurance claim form. Every word shows its P(correct), its repair and its counterfactual string graph; move the review-threshold slider and compare with Tesseract's own confidence.",
+    },
   },
   {
     id: "udp-gat",
