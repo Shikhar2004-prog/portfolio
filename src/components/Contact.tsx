@@ -19,7 +19,7 @@ export function Contact() {
           <div className="card relative overflow-hidden p-8 sm:p-10">
             <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full blur-3xl" style={{ background: "radial-gradient(closest-side, var(--glow), transparent)" }} aria-hidden />
             <p className="max-w-lg text-lg leading-relaxed text-fg/90">
-              I am interested in collaborations on reliable document AI, in PhD positions, and in research or engineering roles where models must be both trustworthy and efficient.
+              I am interested in collaborations on reliable document AI, in PhD positions, and in research or engineering roles where models must be trustworthy.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {site.email ? (

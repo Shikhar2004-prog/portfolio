@@ -10,7 +10,9 @@ export type PubArea =
   | "OCR"
   | "Graph Neural Networks"
   | "Machine Learning"
-  | "Document Intelligence";
+  | "Document Intelligence"
+  | "Multimodal AI"
+  | "Medical AI";
 
 export interface Publication {
   id: string;
@@ -40,7 +42,7 @@ export interface Project {
   short: string;
   tagline: string;
   featured?: boolean;
-  status: PubStatus;
+  status?: PubStatus;
   problem: string;
   methodology: string[];
   contributions: string[];

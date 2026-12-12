@@ -14,7 +14,7 @@ export default function OG() {
           <div style={{ fontSize: 84, fontWeight: 600, letterSpacing: -3, lineHeight: 1.05 }}>Building Intelligent Systems.</div>
           <div style={{ fontSize: 84, fontWeight: 600, letterSpacing: -3, lineHeight: 1.05, color: "#8b9bff" }}>Advancing AI Research.</div>
         </div>
-        <div style={{ display: "flex", fontSize: 30, color: "#a1a1ac" }}>{site.fullName} · OCR · Graph Neural Networks · Efficient ML</div>
+        <div style={{ display: "flex", fontSize: 30, color: "#a1a1ac" }}>{site.fullName} · OCR · Graph Neural Networks · Multimodal AI</div>
       </div>
     ),
     size

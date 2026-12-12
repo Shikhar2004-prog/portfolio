@@ -6,7 +6,7 @@ import { Icon } from "@/lib/icons";
 export function Interests() {
   return (
     <Section id="research" eyebrow="02 — Research interests" title="Where my attention goes."
-      intro="Reliable document understanding is the core. Efficient systems are where I am actively building new depth.">
+      intro="Reliable document understanding is the core. Multimodal and medical AI extend it.">
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {interests.map((it, i) => (
           <li key={it.id}>
@@ -16,7 +16,6 @@ export function Interests() {
                   <span className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface-2 text-accent transition-colors group-hover:border-accent">
                     <Icon name={it.icon} className="h-5 w-5" />
                   </span>
-                  {"developing" in it && it.developing && <span className="font-mono text-[0.62rem] uppercase tracking-wider text-faint">Developing</span>}
                 </div>
                 <h3 className="text-[0.98rem] font-medium leading-snug text-fg">{it.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{it.body}</p>

@@ -2,45 +2,38 @@
 import type { PubStatus } from "./types";
 
 export const interests = [
-  { id: "cv-ocr", icon: "ScanText", title: "Computer Vision & OCR", body: "Recognising text in degraded, low-resolution and handwritten documents — and knowing when the recogniser is wrong." },
+  { id: "llm", icon: "BrainCircuit", title: "Large Language Models", body: "Benchmarking frontier LLMs for consistency, hallucination and calibration, and using them as components in verification systems." },
+  { id: "mm", icon: "Boxes", title: "Multimodal AI", body: "Vision-language models that actually use the evidence in the image, and ways to measure and train for it." },
   { id: "gnn", icon: "Network", title: "Graph Neural Networks", body: "Structuring words, characters and documents as graphs so attention and message passing can reason about errors." },
-  { id: "trust", icon: "ShieldCheck", title: "Reliable & Trustworthy AI", body: "Verification, calibration and distribution-free guarantees so a model's output comes with evidence." },
-  { id: "mls", icon: "Boxes", title: "Machine Learning Systems", body: "Data pipelines, evaluation and the engineering that turns a research idea into a dependable system." },
-  { id: "gpu", icon: "Cpu", title: "GPU Optimization & CUDA", body: "Understanding where time goes on the GPU and writing kernels that use memory and compute well.", developing: true },
-  { id: "quant", icon: "Minimize2", title: "Model Compression & Quantization", body: "Shrinking models while tracking what accuracy is traded for size and speed.", developing: true },
-  { id: "infer", icon: "Gauge", title: "Efficient AI Inference", body: "Latency and throughput optimisation for serving models cheaply and predictably.", developing: true },
-  { id: "doc", icon: "FileSearch", title: "Document Intelligence & Multimodal AI", body: "Systems that read forms, scans and reports by combining visual layout with language." },
+  { id: "cv-ocr", icon: "ScanText", title: "OCR & Document Intelligence", body: "Recognising text in degraded, low-resolution and handwritten documents, and knowing when the recogniser is wrong." },
+  { id: "med", icon: "ShieldCheck", title: "Medical AI", body: "Radiology, CT and X-ray imaging: interpretable, robust models and trustworthy evaluation of generated reports." },
+  { id: "diff", icon: "Gauge", title: "Diffusion Models & Robustness", body: "Diffusion-based purification and adversarial robustness for safety-critical regression and classification." },
+  { id: "vit", icon: "FileSearch", title: "Vision Transformers", body: "Attention-based vision models with interpretability tools such as Attention Rollout." },
+  { id: "rep", icon: "Cpu", title: "Representation & Unsupervised Learning", body: "Weak supervision and label-free learning that cut the need for expensive annotation." },
 ] as const;
 
 export type SkillLevel = "core" | "developing";
 export const skills: { category: string; icon: string; items: { name: string; level: SkillLevel }[] }[] = [
-  { category: "Programming", icon: "Code2", items: [{ name: "Python", level: "core" }, { name: "SQL", level: "core" }] },
-  { category: "Machine Learning", icon: "BrainCircuit", items: [
-    { name: "PyTorch", level: "core" }, { name: "Deep Learning", level: "core" },
-    { name: "Graph Neural Networks", level: "core" }, { name: "Computer Vision", level: "core" } ] },
-  { category: "Research", icon: "FlaskConical", items: [
-    { name: "Experimental Design", level: "core" }, { name: "Scientific Writing", level: "core" },
-    { name: "Data Programming", level: "core" }, { name: "Model Evaluation", level: "core" } ] },
-  { category: "Systems", icon: "Cpu", items: [
-    { name: "CUDA", level: "developing" }, { name: "GPU Computing", level: "developing" },
-    { name: "Model Quantization", level: "developing" }, { name: "Inference Optimization", level: "developing" } ] },
+  { category: "Languages", icon: "Code2", items: ["Python", "C", "C++", "R"].map((name) => ({ name, level: "core" as SkillLevel })) },
+  { category: "DL / ML", icon: "BrainCircuit", items: ["PyTorch", "Hugging Face Transformers", "scikit-learn", "torchvision"].map((name) => ({ name, level: "core" as SkillLevel })) },
+  { category: "Research", icon: "FlaskConical", items: ["Vision Transformers", "Graph Neural Networks", "Diffusion Models", "LLMs", "OCR", "Weak Supervision / Data Programming", "Adversarial ML", "Medical Imaging"].map((name) => ({ name, level: "core" as SkillLevel })) },
+  { category: "Libraries & Tools", icon: "Cpu", items: ["OpenCV", "Tesseract OCR", "NumPy", "Pandas", "Matplotlib", "Seaborn", "Git", "GitHub", "LaTeX"].map((name) => ({ name, level: "core" as SkillLevel })) },
 ];
 
 export const experience = [
   {
-    org: "BharatGen AI",
-    role: "Data Engineer / Data Associate",
-    period: "~1.5 years", // TODO: add exact dates, e.g. "Jun 2022 – Dec 2023"
-    exactDates: "",
-    summary: "Data engineering and data processing in support of machine learning model development.",
+    org: "BharatGen Project, IIT Mandi",
+    role: "Project Associate",
+    period: "February 2025 – April 2026",
+    exactDates: "February 2025 – April 2026",
+    summary: "Research on OCR verification and benchmarking of frontier LLMs, leading to two award-winning papers.",
     responsibilities: [
-      "Worked with Python and SQL on data engineering and data-processing pipelines for machine learning.",
+      "Architected FOCUS, a novel unsupervised OCR verification pipeline integrating Tesseract OCR, ResNet50-based visual feature extraction and a multi-model LLM ensemble (ChatGPT, Gemini, Claude) with human-in-the-loop adjudication; accepted at MBCC 2025.",
+      "Designed and executed benchmarking experiments evaluating frontier LLMs on low-resolution text-image OCR verification, measuring model consistency, hallucination rates and ensemble calibration gains.",
+      "Extended a Multi-Feature Graph Convolutional Network (GCN) for Hindi OCR post-correction to English in an unsupervised manner, yielding the Best Paper Award at the BHASHA Workshop, AACL-IJCNLP 2025.",
     ],
-    todo: [
-      "Add 2–3 specific responsibilities (datasets, languages, pipeline stages).",
-      "Add measurable contributions you can verify (e.g. volume processed, quality improvements).",
-    ],
-    tech: ["Python", "SQL", "Data engineering", "Data processing", "Machine learning"],
+    todo: [] as string[],
+    tech: ["Python", "Tesseract", "ResNet50", "LLMs", "GCN", "OCR"],
   },
 ];
 
@@ -52,16 +45,17 @@ export interface Recognition {
   detail: string;
 }
 export const recognition: Recognition[] = [
-  { year: "2027", title: "VISAPP 2027 — paper acceptance", venue: "VISAPP 2027", status: "accepted", detail: "UDP-GAT, unsupervised OCR verification with data programming and graph attention." },
-  { year: "2027", title: "HEALTHINF 2027 — research submission", venue: "HEALTHINF 2027", status: "submitted", detail: "Submitted; decision pending. Not an acceptance." },
-  { year: "2026", title: "PRICAI 2026 — paper acceptance", venue: "PRICAI 2026", status: "accepted", detail: "" /* TODO: paper title */ },
-  { year: "2025", title: "Best Research Paper Award", venue: "AACL-IJCNLP 2025 · Bhasha Workshop", status: "awarded", detail: "" /* TODO: paper title */ },
-  { year: "2025", title: "Paper Award", venue: "MBCC, IIT Mandi 2025", status: "awarded", detail: "" /* TODO: paper title */ },
+  { year: "2025", title: "Best Paper Award", venue: "BHASHA Workshop, AACL-IJCNLP 2025", status: "awarded", detail: "Multi-Feature GCN for Hindi OCR Verification." },
+  { year: "2025", title: "Research Paper Award", venue: "MBCC 2025, IIT Mandi", status: "awarded", detail: "FOCUS: Unsupervised OCR Verification." },
+  { year: "2027", title: "VISAPP 2027 — paper acceptance", venue: "VISAPP 2027", status: "accepted", detail: "UDP-GAT: Unsupervised OCR Verification via Data Programming and Graph Attention Networks." },
+  { year: "2025", title: "Workshop Speaker", venue: "ICVGIP", status: "awarded", detail: "Presented OCR verification pipelines and document intelligence." },
+  { year: "—", title: "Competitive programming", venue: "CodeChef · LeetCode", status: "awarded", detail: "CodeChef 4-Star; Global Rank 9 in a CodeChef Starter Contest; LeetCode rating 1711 (top 11%); 500+ problems solved." },
+  { year: "—", title: "National Science Olympiad", venue: "Science Olympiad", status: "awarded", detail: "City Rank 1." },
 ];
 
 export const journey = [
-  { id: "btech", period: "", title: "B.Tech — Computer Science / Information Technology", place: "MJPRU, Bareilly", detail: "Foundations in computer science and information technology." },
-  { id: "gate", period: "2024", title: "GATE Computer Science", place: "National examination", detail: "Score: 574." },
-  { id: "mtech", period: "", title: "M.Tech (Research) — Intelligent Systems", place: "IIT Mandi", detail: "Research on OCR verification, graph neural networks and reliable ML. CGPA 7.72." },
-  { id: "now", period: "Now", title: "Ongoing research", place: "IIT Mandi", detail: "Extending verification and guarantees for text recognition; exploring GPU optimisation, quantisation and efficient inference." },
+  { id: "btech", period: "2020 – 2024", title: "B.Tech — Computer Science & Information Technology", place: "MJP Rohilkhand University, Bareilly", detail: "CGPA 8.38 / 10. Data structures & algorithms, operating systems, DBMS, computer networks." },
+  { id: "tirupati", period: "Jul – Dec 2024", title: "M.Tech (Research) — Computer Science and Engineering", place: "IIT Tirupati", detail: "SGPA 8.00 / 10. Machine learning, industrial data science." },
+  { id: "mtech", period: "2024 – Present", title: "M.Tech (Research) — Computer Science and Engineering", place: "IIT Mandi", detail: "CGPA 7.72 / 10. Deep learning, digital image processing, LLMs, generative AI." },
+  { id: "now", period: "Now", title: "Ongoing research", place: "IIT Mandi", detail: "Verification and guarantees for text recognition; evidence use in vision-language models; trustworthy medical AI." },
 ];

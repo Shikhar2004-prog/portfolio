@@ -1,136 +1,126 @@
 import type { Publication, PubStatus } from "./types";
 
-/**
- * ADD A NEW PAPER: copy one object below, give it a unique `id`, fill the fields, save.
- * It appears in the list, the filters, the stats and the sort order automatically.
- *
- * Rules used here: nothing is invented. Empty strings are placeholders.
- * Abstracts are short descriptions drafted from titles / your notes — replace them with
- * your real abstracts when you can.
- */
+/** Source of truth: the CV (public/cv.pdf). To add a paper, copy an object, give it a unique `id`, save. */
 export const publications: Publication[] = [
   {
     id: "locus",
-    title:
-      "LOCUS: Verifying OCR by Local Optimality over Counterfactual String Graphs",
-    authors: ["Shikhar*", "Sanhita Saxena*"],
-    authorsIncomplete: true,
-    venue: "Journal of Innovative Image Processing",
+    title: "LOCUS: Verifying OCR by Local Optimality over Counterfactual String Graphs",
+    authors: ["Shikhar Dubey*", "Sanhita Saxena*"],
+    venue: "Journal of Innovative Image Processing (JIIP)",
     year: 2026,
     status: "accepted",
-    note: "Co-first author · Corresponding author",
+    note: "Equal contribution · Accepted & published",
     areas: ["OCR", "Document Intelligence", "Graph Neural Networks"],
     abstract:
-      "An approach to OCR verification that asks whether a recognised string is locally optimal within a graph of counterfactual alternatives, rather than trusting recogniser confidence alone. (Summary drafted from the title — replace with the paper abstract.)",
-    pdf: "",
-    doi: "",
-    code: "",
+      "Formulates OCR verification as testing whether a claim is the locally optimal explanation of its image among OCR-plausible counterfactual strings, using render-normalised evidence from frozen TrOCR and PARSeq and a label-free pretrained relation-aware GNN. Best average macro-F1 (0.954) across FUNSD, CORD, SROIE, IAM and IIIT5K with 25 labelled words per class.",
+    pdf: "", doi: "", code: "",
     featured: true,
     projectId: "locus",
   },
   {
-    id: "udp-gat-hindi",
-    title:
-      "Looks Right, Reads Wrong: Catching Real-Word Errors in Low-Resolution Hindi Optical Character Recognition with Graph Attention and Data Programming",
-    authors: ["Shikhar"],
+    id: "bhasha-mfgcn",
+    title: "Multi-Feature Graph Convolutional Network for Hindi OCR Verification",
+    authors: ["Shikhar Dubey"],
     authorsIncomplete: true,
-    venue: "", // TODO: confirm journal (IET Image Processing vs Applied Intelligence)
-    year: 2026,
-    status: "submitted",
-    areas: ["OCR", "Graph Neural Networks", "Machine Learning", "Document Intelligence"],
+    venue: "BHASHA Workshop, AACL-IJCNLP 2025",
+    year: 2025,
+    status: "accepted",
+    note: "Best Paper Award",
+    areas: ["OCR", "Graph Neural Networks", "Document Intelligence"],
     abstract:
-      "Targets real-word errors in low-resolution Devanagari OCR — outputs that are valid words but wrong — by combining graph attention networks over character-level graphs with unsupervised data programming for supervision. (Summary drafted from the title and notes — replace with the paper abstract.)",
-    pdf: "",
-    doi: "",
-    code: "",
+      "A multi-feature GCN architecture for Hindi OCR post-correction verification, extended with an unsupervised approach to English document datasets.",
+    pdf: "", doi: "", code: "",
     featured: true,
-    projectId: "udp-gat",
+  },
+  {
+    id: "focus",
+    title: "FOCUS: Facilitating Low-Resolution OCR Confirmation with Unsupervised Systems",
+    authors: ["Shikhar Dubey"],
+    authorsIncomplete: true,
+    venue: "MBCC 2025 (Mind, Brain and Consciousness Conference), IIT Mandi",
+    year: 2025,
+    status: "accepted",
+    note: "Research Paper Award",
+    areas: ["OCR", "Document Intelligence", "Multimodal AI"],
+    abstract:
+      "An unsupervised ensemble OCR verification framework combining Tesseract, ResNet50 visual features, frontier LLMs (ChatGPT, Gemini, Claude) and human-in-the-loop evaluation for robust low-resolution text-image confirmation.",
+    pdf: "", doi: "", code: "",
   },
   {
     id: "udp-gat-visapp",
-    title:
-      "UDP-GAT: Unsupervised OCR Verification via Data Programming and Graph Attention",
-    // TODO: confirm exact title as in the camera-ready version
-    authors: ["Shikhar"],
+    title: "UDP-GAT: Unsupervised OCR Verification via Data Programming and Graph Attention Networks",
+    authors: ["Shikhar Dubey"],
     authorsIncomplete: true,
     venue: "VISAPP 2027",
     year: 2027,
     status: "accepted",
     areas: ["Computer Vision", "OCR", "Graph Neural Networks", "Machine Learning"],
     abstract:
-      "Combines unsupervised data programming with a GATv2 classifier over character-level graphs to verify OCR output without word-level labels; evaluated on CORD, FUNSD and a custom low-resolution word-image dataset. (Summary drafted from your notes — replace with the paper abstract.)",
-    pdf: "",
-    doi: "",
-    code: "",
+      "Initial unsupervised graph-based OCR verification on CORD, FUNSD and a custom 10K low-resolution (75 DPI) word set; F1 0.80–0.84 versus 0.60–0.74 for the best baseline.",
+    pdf: "", doi: "", code: "",
     projectId: "udp-gat",
   },
   {
     id: "lucid",
-    title:
-      "LUCID: Certified Grading of Low-Legibility Handwritten Answers with Claim-Conditioned Evidence and Levenshtein Lenses",
-    authors: ["Shikhar"],
-    authorsIncomplete: true,
-    venue: "Journal of Innovative Image Processing",
-    year: 2026,
-    status: "major-revision",
-    areas: ["Document Intelligence", "OCR", "Machine Learning"],
-    abstract:
-      "Grades handwritten answers that are hard to read by tying each grading decision to claim-conditioned evidence and Levenshtein-based lenses, with certified guarantees on the outcome. (Summary drafted from the title — replace with the paper abstract.)",
-    pdf: "",
-    doi: "",
-    code: "",
-    projectId: "lucid",
-  },
-  {
-    id: "lbcp",
-    title:
-      "Levenshtein-Ball Conformal Prediction: Distribution-Free Edit-Distance Guarantees for Text Recognition",
-    // TODO: confirm exact title
-    authors: ["Shikhar"],
-    authorsIncomplete: true,
-    venue: "", // TODO: confirm (Pattern Recognition Letters vs IEEE TIP)
+    title: "Certified Grading of Low-Legibility Handwritten Answers with Claim-Conditioned Evidence and Levenshtein Lenses (LUCID)",
+    authors: ["Shikhar Dubey"],
+    venue: "International Journal on Document Analysis and Recognition (IJDAR)",
     year: 2026,
     status: "submitted",
-    areas: ["OCR", "Machine Learning"],
+    areas: ["Document Intelligence", "OCR", "Machine Learning"],
     abstract:
-      "Applies conformal prediction to text recognition by constructing prediction sets as Levenshtein balls, giving distribution-free coverage guarantees stated in edit distance. (Summary drafted from the title — replace with the paper abstract.)",
-    pdf: "",
-    doi: "",
-    code: "",
-    projectId: "lbcp",
+      "A certified accept / reject / defer grader for handwritten answers that keeps the probability of a wrong mark below a pre-chosen risk level. Combines a claim-conditioned evidence transformer with an ordinal edit-distance output, a verifier bounding false accepts and rejects separately, and a Levenshtein lens needing no incorrect answers for calibration. Graded 91.7% of answers automatically at 1% risk versus 73.4% for the strongest baseline.",
+    pdf: "", doi: "", code: "",
+  },
+  {
+    id: "udp-gat-hindi",
+    title: "Looks Right, Reads Wrong: Catching Real-Word Errors in Low-Resolution Hindi Optical Character Recognition with Graph Attention and Data Programming (UDP-GAT, Hindi)",
+    authors: ["Shikhar Dubey"],
+    venue: "IET Image Processing",
+    year: 2026,
+    status: "under-review",
+    areas: ["OCR", "Graph Neural Networks", "Machine Learning", "Document Intelligence"],
+    abstract:
+      "A Devanagari-specific, shaping-aware verifier combining 53 labelling functions, a probabilistic graphical model and GATv2 under one objective. Catches 84% of real-word errors without labels; F1 0.965 fully supervised on Mozhi-Hindi.",
+    pdf: "", doi: "", code: "",
+    featured: true,
+    projectId: "udp-gat",
+  },
+  {
+    id: "pop",
+    title: "Pixels over Priors: Debiasing Vision-Language Readers of Degraded Devanagari Words (PoP)",
+    authors: ["Shikhar Dubey"],
+    venue: "VISAPP 2027",
+    year: 2026,
+    status: "submitted",
+    areas: ["Computer Vision", "OCR", "Multimodal AI"],
+    abstract:
+      "A candidate rescorer combining four experts (image evidence, VLM prior, document word prior, confusion-channel likelihood) in a small log-linear model fitted on 600 labelled words, with no reader fine-tuning. Lowers word error from 39.2% to 24.4% across five degradation levels.",
+    pdf: "", doi: "", code: "",
+  },
+  {
+    id: "match",
+    title: "Right Answer, Wrong Pixels? Matched-Twin Counterfactuals for Measuring and Training Evidence Use in Vision-Language Models",
+    authors: ["Shikhar Dubey"],
+    venue: "VISAPP 2027",
+    year: 2026,
+    status: "submitted",
+    areas: ["Computer Vision", "Multimodal AI", "Machine Learning"],
+    abstract:
+      "Matched-twin masks and a difference-in-differences estimator separate evidence use from mask artifacts. Introduces evidence-contingent accuracy (ECA) and the MATCH training objective; across 11 open VLMs on GQA and POPE, fewer than half of correct answers depend on the evidence.",
+    pdf: "", doi: "", code: "",
   },
   {
     id: "radiology-metric",
-    title:
-      "Radiology Report Metric Evaluation using Label-Free Anchored Aggregation",
-    // TODO: confirm exact title
-    authors: ["Shikhar"],
-    authorsIncomplete: true,
+    title: "Learning Whom to Trust: Label-Free Anchored Aggregation of Radiology Report Metrics",
+    authors: ["Shikhar Dubey"],
     venue: "HEALTHINF 2027",
-    year: 2027,
+    year: 2026,
     status: "submitted",
-    areas: ["Machine Learning", "Document Intelligence"],
+    areas: ["Machine Learning", "Medical AI"],
     abstract:
-      "Evaluates radiology report generation metrics without ground-truth labels by aggregating metric signals around anchors. (Summary drafted from the title — replace with the paper abstract.)",
-    pdf: "",
-    doi: "",
-    code: "",
-    projectId: "radiology-metric",
-  },
-  {
-    id: "ongoing-ocr-gnn",
-    title:
-      "Additional research in OCR verification, graph-based learning and document intelligence",
-    authors: ["Shikhar"],
-    venue: "",
-    year: null,
-    status: "ongoing",
-    areas: ["OCR", "Graph Neural Networks", "Document Intelligence"],
-    abstract:
-      "Ongoing manuscripts and experiments. Details will be listed here once there is a citable version.",
-    pdf: "",
-    doi: "",
-    code: "",
+      "A label-free anchored three-factor Gaussian-copula model combining 31 report scorers. Reaches Kendall's τ 0.534 on RadEvalExpert with zero labels (standard label models: −0.007), matching supervised regression.",
+    pdf: "", doi: "", code: "",
   },
 ];
 
@@ -152,4 +142,6 @@ export const pubFilters = [
   "Graph Neural Networks",
   "Machine Learning",
   "Document Intelligence",
+  "Multimodal AI",
+  "Medical AI",
 ] as const;

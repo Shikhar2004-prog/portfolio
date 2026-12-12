@@ -32,7 +32,7 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
         className="relative max-h-[92svh] w-full overflow-y-auto rounded-t-3xl border border-line-strong bg-elev shadow-2xl sm:max-w-3xl sm:rounded-3xl">
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-elev/90 p-6 backdrop-blur">
           <div>
-            <div className="mb-2 flex items-center gap-2"><StatusBadge status={p.status} /></div>
+            <div className="mb-2 flex items-center gap-2">{p.status && <StatusBadge status={p.status} />}</div>
             <h3 id="proj-title" className="text-2xl font-semibold tracking-tight">{p.title}</h3>
             <p className="mt-1 text-sm text-muted">{p.tagline}</p>
           </div>
@@ -70,7 +70,7 @@ export function Projects() {
         {featured.map((p, i) => (
           <Reveal key={p.id} delay={i * 0.08} className="h-full">
             <article id={`project-${p.id}`} onMouseMove={spot} className="card spotlight group flex h-full flex-col overflow-hidden p-7 sm:p-8">
-              <div className="mb-6 flex items-center justify-between"><StatusBadge status={p.status} /><span className="font-mono text-[0.65rem] uppercase tracking-wider text-accent">Featured</span></div>
+              <div className="mb-6 flex items-center justify-between">{p.status && <StatusBadge status={p.status} />}<span className="font-mono text-[0.65rem] uppercase tracking-wider text-accent">Featured</span></div>
               <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">{p.title}</h3>
               <p className="mt-2 text-base text-fg/90">{p.short}</p>
               <p className="mt-4 text-sm leading-relaxed text-muted">{p.problem}</p>
@@ -89,7 +89,7 @@ export function Projects() {
         {rest.map((p, i) => (
           <Reveal key={p.id} delay={i * 0.06} className="h-full">
             <article id={`project-${p.id}`} onMouseMove={spot} className="card spotlight flex h-full flex-col p-6">
-              <StatusBadge status={p.status} />
+              {p.status && <StatusBadge status={p.status} />}
               <h3 className="mt-4 text-lg font-medium leading-snug">{p.title}</h3>
               <p className="mt-1.5 text-sm text-muted">{p.short}</p>
               <button onClick={() => setSel(p)} className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-medium text-accent hover:underline">

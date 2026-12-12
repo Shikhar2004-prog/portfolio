@@ -19,7 +19,7 @@ export function Experience() {
                   </div>
                   <div className="text-right">
                     <p className="font-mono text-xs text-muted">{e.period}</p>
-                    {!e.exactDates && <div className="mt-1"><Todo>Exact dates to be added</Todo></div>}
+                    
                   </div>
                 </div>
                 <p className="mt-5 text-sm leading-relaxed text-muted">{e.summary}</p>
@@ -27,7 +27,7 @@ export function Experience() {
                 <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted marker:text-accent">
                   {e.responsibilities.map((r) => <li key={r}>{r}</li>)}
                 </ul>
-                {site.showPlaceholders && (
+                {site.showPlaceholders && e.todo.length > 0 && (
                   <ul className="mt-3 space-y-1.5">
                     {e.todo.map((t) => <li key={t}><Todo>To add: {t}</Todo></li>)}
                   </ul>
