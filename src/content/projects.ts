@@ -58,6 +58,28 @@ export const projects: Project[] = [
     github: "",
   },
   {
+    id: "lbcp",
+    title: "LBCP",
+    short: "Levenshtein-ball conformal prediction for text recognition",
+    tagline: "A guaranteed set of possible transcriptions, with a controlled edit-distance error",
+    status: "submitted",
+    paperId: "lbcp",
+    problem:
+      "An OCR model usually returns one transcription and gives no guarantee it is right. LBCP asks a different question: can we provide a mathematically guaranteed set of possible transcriptions, with a controlled edit-distance error?",
+    methodology: [
+      "Take the recogniser's output, for example \"The quik brown fox\", and instead of accepting it blindly, construct an uncertainty set of plausible strings around it using Levenshtein edit distance.",
+      "Calibrate the size of the Levenshtein ball with conformal prediction so the true text falls inside it with a chosen probability.",
+    ],
+    contributions: [
+      "Distribution-free coverage guarantees stated in edit distance.",
+      "A recogniser-agnostic uncertainty set instead of a single unchecked string.",
+      "Submitted to Pattern Recognition Letters.",
+    ],
+    tech: ["Python", "Conformal prediction", "Edit distance", "OCR"],
+    results: [],
+    github: "",
+  },
+  {
     id: "diffpure-reg",
     title: "DiffPure-Reg",
     short: "Robust medical regression via diffusion-based purification",

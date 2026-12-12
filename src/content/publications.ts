@@ -75,6 +75,31 @@ export const publications: Publication[] = [
     pdf: "", doi: "", code: "",
   },
   {
+    id: "lbcp",
+    title: "Levenshtein-Ball Conformal Prediction: Distribution-Free Edit-Distance Guarantees for Text Recognition (LBCP)",
+    authors: ["Shikhar Dubey"],
+    venue: "Pattern Recognition Letters",
+    year: 2026,
+    status: "submitted",
+    areas: ["OCR", "Machine Learning", "Document Intelligence"],
+    abstract:
+      "Instead of asking an OCR model for a single transcription, LBCP returns a set of plausible strings with a mathematical guarantee on edit-distance error. Around a prediction such as \"The quik brown fox\", it builds an uncertainty set of strings within a calibrated Levenshtein ball, giving distribution-free coverage with a controlled edit-distance error.",
+    pdf: "", doi: "", code: "",
+    projectId: "lbcp",
+  },
+  {
+    id: "spectral-dilution",
+    title: "Spectral Dilution and Sparse-Evidence Readout on Relational Line Graphs: A Mathematical Analysis of Label-Efficient OCR Verification",
+    authors: ["Shikhar Dubey"],
+    venue: "Annals of Mathematics and Computer Science (AMCS)",
+    year: 2026,
+    status: "submitted",
+    areas: ["OCR", "Graph Neural Networks", "Machine Learning"],
+    abstract:
+      "A mathematical analysis of label-efficient OCR verification on relational line graphs, studying spectral dilution of graph message passing and sparse-evidence readout.",
+    pdf: "", doi: "", code: "",
+  },
+  {
     id: "udp-gat-hindi",
     title: "Looks Right, Reads Wrong: Catching Real-Word Errors in Low-Resolution Hindi Optical Character Recognition with Graph Attention and Data Programming (UDP-GAT, Hindi)",
     authors: ["Shikhar Dubey"],
