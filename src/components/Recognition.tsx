@@ -5,8 +5,6 @@ import { recognition } from "@/content/profile";
 const photos = [
   { src: "/portfolio/photos/bhasha-best-paper.jpg", alt: "Receiving the Best Paper Award certificate at the BHASHA Workshop, AACL-IJCNLP 2025", caption: "Receiving the Best Paper Award — BHASHA Workshop, AACL-IJCNLP 2025", pos: "center" },
   { src: "/portfolio/photos/icvgip-workshop-talk.jpg", alt: "Presenting OCR verification research as a workshop speaker at ICVGIP, IIT Mandi", caption: "Workshop speaker — ICVGIP, IIT Mandi", pos: "center" },
-  { src: "/portfolio/photos/mbcc-presenting.jpg", alt: "Presenting the FOCUS paper at MBCC 2025, IIT Mandi", caption: "Presenting FOCUS — MBCC 2025, IIT Mandi", pos: "50% 30%" },
-  { src: "/portfolio/photos/mbcc-receiving.jpg", alt: "Receiving the Research Paper Award certificate at MBCC 2025, IIT Mandi", caption: "Receiving the Research Paper Award — MBCC 2025", pos: "50% 100%" },
   { src: "/portfolio/photos/mbcc-award.jpg", alt: "With the Research Paper Award certificate for FOCUS at MBCC 2025, IIT Mandi", caption: "Research Paper Award for FOCUS — MBCC 2025, IIT Mandi", pos: "50% 60%" },
 ];
 
