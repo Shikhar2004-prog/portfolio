@@ -3,8 +3,9 @@ import { Section, Reveal, StatusBadge, Todo } from "./ui";
 import { recognition } from "@/content/profile";
 
 const photos = [
-  { src: "/portfolio/photos/bhasha-best-paper.jpg", alt: "Receiving the Best Paper Award certificate at the BHASHA Workshop, AACL-IJCNLP 2025", caption: "Receiving the Best Paper Award — BHASHA Workshop, AACL-IJCNLP 2025" },
-  { src: "/portfolio/photos/icvgip-workshop-talk.jpg", alt: "Presenting OCR verification research as a workshop speaker at ICVGIP, IIT Mandi", caption: "Workshop speaker — ICVGIP, IIT Mandi" },
+  { src: "/portfolio/photos/bhasha-best-paper.jpg", alt: "Receiving the Best Paper Award certificate at the BHASHA Workshop, AACL-IJCNLP 2025", caption: "Receiving the Best Paper Award — BHASHA Workshop, AACL-IJCNLP 2025", pos: "center" },
+  { src: "/portfolio/photos/icvgip-workshop-talk.jpg", alt: "Presenting OCR verification research as a workshop speaker at ICVGIP, IIT Mandi", caption: "Workshop speaker — ICVGIP, IIT Mandi", pos: "center" },
+  { src: "/portfolio/photos/mbcc-award.jpg", alt: "Receiving the Research Paper Award for FOCUS at MBCC 2025, IIT Mandi", caption: "Research Paper Award for FOCUS — MBCC 2025, IIT Mandi", pos: "50% 75%" },
 ];
 
 export function Recognition() {
@@ -31,12 +32,12 @@ export function Recognition() {
           );
         })}
       </ol>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
+      <div className="mt-8 grid gap-4 md:grid-cols-3">
         {photos.map((ph, i) => (
           <Reveal key={ph.src} delay={i * 0.06} className="h-full">
             <figure className="card h-full overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ph.src} alt={ph.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <img src={ph.src} alt={ph.alt} loading="lazy" style={{ objectPosition: ph.pos }} className="aspect-[4/3] w-full object-cover" />
               <figcaption className="p-4 text-sm text-muted">{ph.caption}</figcaption>
             </figure>
           </Reveal>
