@@ -54,6 +54,7 @@ export const recognition: Recognition[] = [
 ];
 
 export const journey = [
+  { id: "gate", period: "2024", title: "Qualified GATE (Computer Science & Engineering)", place: "National examination", detail: "" },
   { id: "btech", period: "2020 – 2024", title: "B.Tech — Computer Science & Information Technology", place: "MJP Rohilkhand University, Bareilly", detail: "CGPA 8.38 / 10. Data structures & algorithms, operating systems, DBMS, computer networks." },
   { id: "tirupati", period: "Jul – Dec 2024", title: "M.Tech (Research) — Computer Science and Engineering", place: "IIT Tirupati", detail: "SGPA 8.00 / 10. Machine learning, industrial data science." },
   { id: "mtech", period: "2024 – Present", title: "M.Tech (Research) — Computer Science and Engineering", place: "IIT Mandi", detail: "CGPA 7.72 / 10. Deep learning, digital image processing, LLMs, generative AI." },

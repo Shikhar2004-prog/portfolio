@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.fullName} — ${site.title}`, template: `%s · ${site.fullName}` },
   description: site.description,
-  keywords: ["AI researcher", "machine learning", "OCR", "graph neural networks", "computer vision", "IIT Mandi", "document intelligence", "conformal prediction"],
+  keywords: ["AI researcher", "machine learning", "OCR", "graph neural networks", "computer vision", "IIT Mandi", "document intelligence", "multimodal AI", "medical AI"],
   authors: [{ name: site.fullName }],
   alternates: { canonical: "/" },
   openGraph: {
