@@ -1,6 +1,6 @@
 # Research portfolio — Next.js 16 · TypeScript · Tailwind v4 · Motion
 
-## Run locally
+## Run locally on the machine
 ```bash
 npm install
 npm run dev          # http://localhost:3000
