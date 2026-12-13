@@ -58,5 +58,5 @@ export const journey = [
   { id: "gate", period: "2024", title: "Qualified GATE (Computer Science & Engineering)", place: "National examination", detail: "" },
   { id: "tirupati", period: "Jul – Dec 2024", title: "M.Tech (Research) — Computer Science and Engineering", place: "IIT Tirupati", detail: "SGPA 8.00 / 10. Machine learning, industrial data science." },
   { id: "mtech", period: "Jan 2025 – Nov 2026", title: "M.Tech (Research) — Computer Science and Engineering", place: "IIT Mandi", detail: "CGPA 7.72 / 10. Deep learning, digital image processing, LLMs, generative AI." },
-  { id: "phd", period: "Nov 2026 – Present", title: "PhD — Computer Science and Engineering", place: "IIT Mandi · Advisor: Dr. Parimala Kancharla", detail: "Moved from the M.Tech (Research) programme to the PhD on 28 November 2026. Doctoral research on verifiable document intelligence, trustworthy multimodal and medical AI." },
+  { id: "phd", period: "Nov 2026 – Present", title: "PhD — Computer Science and Engineering", place: "IIT Mandi · Advisor: Dr. Parimala Kancharla", detail: "Moved from the M.Tech (Research) programme to the PhD on 28 November 2026. Working under Dr. Parimala Kancharla and exploring computational optimization and the medical domain." },
 ];
