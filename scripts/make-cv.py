@@ -90,8 +90,10 @@ s += pub(
     "Unsupervised ensemble verifier combining Tesseract, ResNet50 features, frontier LLMs (ChatGPT, Gemini, Claude) and "
     "human-in-the-loop adjudication for low-resolution text images.")
 s += pub(
-    "[4] Shikhar Dubey et al. “UDP-GAT: Unsupervised OCR Verification via Data Programming and Graph Attention Networks.” "
-    "<i>VISAPP 2027</i>. Accepted.",
+    "[4] Shikhar Dubey, N. Kumar, S. Shigwan, R. Saluja. “UDP-GAT: Unsupervised OCR Verification via Data Programming and "
+    "Graph Attention Networks.” <i>VISAPP 2027</i>. Accepted. "
+    + A("https://doi.org/10.5281/zenodo.25424994", "DOI") + " &nbsp;·&nbsp; "
+    + A("https://zenodo.org/records/25424994/files/udp-gat-visapp2027.pdf?download=1", "PDF"),
     "Label-free graph-based verification on CORD, FUNSD and a custom 10K low-resolution (75 DPI) word set: "
     "<b>F1 0.80–0.84 vs. 0.60–0.74</b> for the best baseline.")
 s += pub(
