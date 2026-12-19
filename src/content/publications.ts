@@ -59,7 +59,7 @@ export const publications: Publication[] = [
     areas: ["Computer Vision", "OCR", "Graph Neural Networks", "Machine Learning"],
     abstract:
       "Initial unsupervised graph-based OCR verification on CORD, FUNSD and a custom 10K low-resolution (75 DPI) word set; F1 0.80–0.84 versus 0.60–0.74 for the best baseline.",
-    pdf: "", doi: "", code: "",
+    pdf: "https://zenodo.org/records/25424994/files/udp-gat-visapp2027.pdf?download=1", doi: "https://doi.org/10.5281/zenodo.25424994", code: "",
     projectId: "udp-gat",
   },
   {
