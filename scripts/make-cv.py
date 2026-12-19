@@ -22,7 +22,9 @@ s += [Paragraph("<b>M.Tech (Research), Intelligent Systems</b> &mdash; IIT Mandi
 s += sec("Publications & manuscripts")
 for t, st in [
   ("LOCUS: Verifying OCR by Local Optimality over Counterfactual String Graphs. <i>Journal of Innovative Image Processing</i>. Co-first author.", "Accepted"),
-  ("UDP-GAT (unsupervised OCR verification with data programming and graph attention). <i>VISAPP 2027</i>.", "Accepted"),
+  ("UDP-GAT: Unsupervised OCR Verification via Data Programming and Graph Attention Networks. <i>VISAPP 2027</i>.", "Accepted"),
+  ("Pixels over Priors: Debiasing Vision-Language Readers of Degraded Devanagari Words. <i>VISAPP 2027</i>. <link href=\"https://doi.org/10.5281/zenodo.25422719\">DOI</link> &middot; <link href=\"https://shikhar2004-prog.github.io/portfolio/papers/pixels-over-priors-visapp2027.pdf\">PDF</link>", "Accepted"),
+  ("Right Answer, Wrong Pixels? Matched-Twin Counterfactuals for Measuring and Training Evidence Use in Vision-Language Models. <i>VISAPP 2027</i>. <link href=\"https://doi.org/10.5281/zenodo.25422712\">DOI</link> &middot; <link href=\"https://shikhar2004-prog.github.io/portfolio/papers/right-answer-wrong-pixels-visapp2027.pdf\">PDF</link>", "Accepted"),
   ("LUCID: Certified Grading of Low-Legibility Handwritten Answers with Claim-Conditioned Evidence and Levenshtein Lenses. <i>Journal of Innovative Image Processing</i>.", "Major revision"),
   ("Looks Right, Reads Wrong: Catching Real-Word Errors in Low-Resolution Hindi OCR with Graph Attention and Data Programming.", "Submitted"),
   ("Levenshtein-ball conformal prediction: distribution-free edit-distance guarantees for text recognition.", "Submitted"),
@@ -30,7 +32,7 @@ for t, st in [
 ]:
     s.append(Paragraph(f"{t} <b>[{st}]</b>", b, bulletText="•"))
 s += sec("Awards & recognition")
-for t in ["Best Research Paper Award &mdash; AACL-IJCNLP 2025, Bhasha Workshop", "Paper Award &mdash; MBCC, IIT Mandi 2025", "PRICAI 2026 &mdash; paper acceptance", "VISAPP 2027 &mdash; paper acceptance"]:
+for t in ["Best Research Paper Award &mdash; AACL-IJCNLP 2025, Bhasha Workshop", "Paper Award &mdash; MBCC, IIT Mandi 2025", "PRICAI 2026 &mdash; paper acceptance", "VISAPP 2027 &mdash; three paper acceptances"]:
     s.append(Paragraph(t, b, bulletText="•"))
 s += sec("Experience")
 s += [Paragraph("<b>BharatGen AI</b> &mdash; Data Engineer / Data Associate (~1.5 years)", base),
