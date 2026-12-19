@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: pip install reportlab && python3 scripts/make-cv.py
       - run: npm ci
       - run: npm run build
       - run: touch out/.nojekyll
