@@ -124,7 +124,7 @@ export const publications: Publication[] = [
     areas: ["Computer Vision", "OCR", "Multimodal AI"],
     abstract:
       "A candidate rescorer combining four experts (image evidence, VLM prior, document word prior, confusion-channel likelihood) in a small log-linear model fitted on 600 labelled words, with no reader fine-tuning. Lowers word error from 39.2% to 24.4% across five degradation levels.",
-    pdf: "/portfolio/papers/pixels-over-priors-visapp2027.pdf", doi: "", code: "",
+    pdf: "/portfolio/papers/pixels-over-priors-visapp2027.pdf", doi: "https://doi.org/10.5281/zenodo.25422719", code: "https://github.com/Shikhar2004-prog/PoP-VISAPP2027",
   },
   {
     id: "match",
@@ -137,7 +137,7 @@ export const publications: Publication[] = [
     areas: ["Computer Vision", "Multimodal AI", "Machine Learning"],
     abstract:
       "Matched-twin masks and a difference-in-differences estimator separate evidence use from mask artifacts. Introduces evidence-contingent accuracy (ECA) and the MATCH training objective; across 11 open VLMs on GQA and POPE, fewer than half of correct answers depend on the evidence.",
-    pdf: "/portfolio/papers/right-answer-wrong-pixels-visapp2027.pdf", doi: "", code: "",
+    pdf: "/portfolio/papers/right-answer-wrong-pixels-visapp2027.pdf", doi: "https://doi.org/10.5281/zenodo.25422712", code: "https://github.com/Shikhar2004-prog/VISAPP2027-MATCH-Twins",
   },
   {
     id: "radiology-metric",
