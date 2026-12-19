@@ -21,7 +21,7 @@ Conventions: an empty string `""` is a placeholder. Links render as disabled "to
 Publication status values: `accepted`, `major-revision`, `under-review`, `submitted`, `ongoing`.
 
 ## CV
-`public/cv.pdf` is an auto-generated **draft** (`python3 scripts/make-cv.py`). Replace it with your real CV, keeping the file name `cv.pdf`.
+`public/cv.pdf` is generated from `scripts/make-cv.py` (`python3 scripts/make-cv.py`). Edit the script and re-run it to update the CV, keeping the file name `cv.pdf`.
 
 ## Deploy (Vercel — recommended)
 1. Push to GitHub. 2. Import the repo at vercel.com/new (framework auto-detected). 3. Set `site.url` in `src/content/site.ts` to your final domain, redeploy.
