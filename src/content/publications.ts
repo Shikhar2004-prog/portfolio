@@ -31,7 +31,7 @@ export const publications: Publication[] = [
     areas: ["OCR", "Graph Neural Networks", "Document Intelligence"],
     abstract:
       "A multi-feature GCN architecture for Hindi OCR post-correction verification, extended with an unsupervised approach to English document datasets.",
-    pdf: "", doi: "", code: "",
+    pdf: "https://aclanthology.org/2025.bhasha-1.1.pdf", doi: "https://doi.org/10.18653/v1/2025.bhasha-1.1", code: "",
     featured: true,
   },
   {
@@ -46,7 +46,7 @@ export const publications: Publication[] = [
     areas: ["OCR", "Document Intelligence", "Multimodal AI"],
     abstract:
       "An unsupervised ensemble OCR verification framework combining Tesseract, ResNet50 visual features, frontier LLMs (ChatGPT, Gemini, Claude) and human-in-the-loop evaluation for robust low-resolution text-image confirmation.",
-    pdf: "", doi: "", code: "",
+    pdf: "https://link.springer.com/chapter/10.1007/978-3-032-19966-9_10", doi: "https://doi.org/10.1007/978-3-032-19966-9_10", code: "",
   },
   {
     id: "udp-gat-visapp",
