@@ -53,8 +53,8 @@ s += [Paragraph(
     "Ph.D. scholar at IIT Mandi working on <b>trustworthy, label-efficient verification of machine perception</b>: deciding "
     "when an OCR engine, a vision-language model or a medical-imaging model can be believed, with little or no labelled data. "
     "My work combines weak supervision, graph neural networks and counterfactual evidence, and adds statistical guarantees "
-    "where possible. <b>6 papers accepted/published</b> (one <b>Best Paper Award</b>, BHASHA @ AACL-IJCNLP 2025) and "
-    "<b>3 under review</b>. <b>Interests:</b> Reliable Multimodal &amp; Vision-Language Models &nbsp;·&nbsp; Document "
+    "where possible. <b>7 papers accepted/published</b> (one <b>Best Paper Award</b>, BHASHA @ AACL-IJCNLP 2025) and "
+    "<b>2 under review</b>. <b>Interests:</b> Reliable Multimodal &amp; Vision-Language Models &nbsp;·&nbsp; Document "
     "Intelligence &amp; OCR &nbsp;·&nbsp; Weak/Unsupervised Learning &nbsp;·&nbsp; Graph Neural Networks &nbsp;·&nbsp; "
     "Medical AI &nbsp;·&nbsp; Adversarial Robustness &nbsp;·&nbsp; Diffusion Models", base)]
 
@@ -110,6 +110,14 @@ s += pub(
     + A("https://shikhar2004-prog.github.io/portfolio/papers/right-answer-wrong-pixels-visapp2027.pdf", "PDF"),
     "Matched-twin masks with a difference-in-differences estimator; new metric (ECA) and MATCH training objective. Across 11 "
     "open VLMs on GQA and POPE, <b>fewer than half of correct answers actually depend on the visual evidence</b>.")
+s += pub(
+    "[7] Shikhar Dubey, V. Rishiwal. “Learning Whom to Trust: Label-Free Anchored Aggregation of Radiology Report Metrics.” "
+    "<i>HEALTHINF 2027</i>. Accepted. "
+    + A("https://doi.org/10.5281/zenodo.25469860", "DOI") + " &nbsp;·&nbsp; "
+    + A("https://zenodo.org/records/25469860/files/learning-whom-to-trust-healthinf2027.pdf?download=1", "PDF"),
+    "Anchored three-factor Gaussian-copula label model over 31 report scorers separates clinical quality, error counts "
+    "and surface similarity: <b>Kendall’s tau 0.534 on RadEvalExpert with zero labels</b> "
+    "(standard label models: -0.007), matching supervised regression.")
 
 s += [Paragraph("Under Review / Submitted", sub)]
 s += pub(
@@ -122,11 +130,6 @@ s += pub(
     "Attention and Data Programming.” <i>IET Image Processing</i>, 2026.",
     "Shaping-aware Devanagari verifier (53 labelling functions + probabilistic graphical model + GATv2, trained jointly): "
     "catches <b>84% of real-word errors with zero labels</b>; F1 0.965 fully supervised on Mozhi-Hindi.")
-s += pub(
-    "[S3] Shikhar Dubey. “Learning Whom to Trust: Label-Free Anchored Aggregation of Radiology Report Metrics.” "
-    "<i>HEALTHINF 2027</i>, 2026.",
-    "Gaussian-copula aggregation of 31 report scorers: <b>Kendall’s tau 0.534 on RadEvalExpert with zero labels</b> "
-    "(standard label models: -0.007), matching supervised regression.")
 
 s += sec("Research Experience")
 s += [row("<b>BharatGen Project, IIT Mandi</b> – Project Associate", "Feb 2025 – Apr 2026"),
