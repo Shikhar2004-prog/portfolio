@@ -142,14 +142,15 @@ export const publications: Publication[] = [
   {
     id: "radiology-metric",
     title: "Learning Whom to Trust: Label-Free Anchored Aggregation of Radiology Report Metrics",
-    authors: ["Shikhar Dubey"],
+    authors: ["Shikhar Dubey", "Vinay Rishiwal"],
     venue: "HEALTHINF 2027",
-    year: 2026,
-    status: "submitted",
+    year: 2027,
+    status: "accepted",
+    note: "Accepted at HEALTHINF 2027",
     areas: ["Machine Learning", "Medical AI"],
     abstract:
-      "A label-free anchored three-factor Gaussian-copula model combining 31 report scorers. Reaches Kendall's τ 0.534 on RadEvalExpert with zero labels (standard label models: −0.007), matching supervised regression.",
-    pdf: "", doi: "", code: "",
+      "A label-free anchored three-factor Gaussian-copula model combining 31 report scorers. Reaches Kendall's τ 0.534 on RadEvalExpert with zero labels (standard label models: −0.007), matching supervised regression, and 0.495 / 0.419 on RaTE-Eval.",
+    pdf: "https://zenodo.org/records/25469860/files/learning-whom-to-trust-healthinf2027.pdf?download=1", doi: "https://doi.org/10.5281/zenodo.25469860", code: "",
   },
 ];
 
