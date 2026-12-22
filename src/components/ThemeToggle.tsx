@@ -16,6 +16,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggle}
+      data-theme-toggle
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
       className="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition-colors hover:border-line-strong hover:text-fg"
     >
