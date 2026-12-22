@@ -1,9 +1,71 @@
 "use client";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Download, Mail, ArrowDown } from "lucide-react";
+import { ArrowRight, Download, Mail, ArrowDown, Search } from "lucide-react";
 import { site } from "@/content/site";
+import { publications } from "@/content/publications";
 import { NeuralBackground } from "./NeuralBackground";
 import { SocialLinks } from "./SocialLinks";
+
+const ROLES = ["OCR verification", "graph neural networks", "trustworthy medical AI", "vision-language models", "computational optimization"];
+
+function Typer() {
+  const reduce = useReducedMotion();
+  const [text, setText] = useState(ROLES[0]);
+  const [i, setI] = useState(0);
+  const [del, setDel] = useState(false);
+
+  useEffect(() => {
+    if (reduce) return;
+    const full = ROLES[i % ROLES.length];
+    let t: number;
+    if (!del) {
+      if (text.length < full.length) t = window.setTimeout(() => setText(full.slice(0, text.length + 1)), 52);
+      else t = window.setTimeout(() => setDel(true), 1600);
+    } else if (text.length > 0) {
+      t = window.setTimeout(() => setText(full.slice(0, text.length - 1)), 26);
+    } else {
+      setDel(false);
+      setI((v) => v + 1);
+      t = window.setTimeout(() => {}, 180);
+    }
+    return () => window.clearTimeout(t);
+  }, [text, del, i, reduce]);
+
+  return (
+    <span className="font-mono text-accent">
+      {text}
+      <span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] animate-pulse bg-accent" aria-hidden />
+    </span>
+  );
+}
+
+function CountUp({ to }: { to: number }) {
+  const reduce = useReducedMotion();
+  const [v, setV] = useState(reduce ? to : 0);
+  useEffect(() => {
+    if (reduce) {
+      setV(to);
+      return;
+    }
+    let raf = 0;
+    const start = performance.now();
+    const dur = 1100;
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - start) / dur);
+      setV(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    // Fallback: land on the final value even if animation frames are paused (hidden tab).
+    const fallback = window.setTimeout(() => setV(to), dur + 250);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(fallback);
+    };
+  }, [to, reduce]);
+  return <>{v}</>;
+}
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -13,6 +75,15 @@ export function Hero() {
     transition: { duration: 0.7, delay: 0.1 + i * 0.09, ease: [0.22, 1, 0.36, 1] as const },
   });
   const btn = "inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-medium transition-all";
+
+  const accepted = publications.filter((p) => p.status === "accepted").length;
+  const inReview = publications.filter((p) => ["submitted", "under-review", "major-revision"].includes(p.status)).length;
+  const stats = [
+    { value: accepted, label: "Accepted / published" },
+    { value: inReview, label: "Submitted / in review" },
+    { value: 2, label: "Paper awards" },
+    { value: 1, label: "Journal published" },
+  ];
 
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-16">
@@ -38,8 +109,13 @@ export function Hero() {
         <motion.p {...item(3)} className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           {site.intro}
         </motion.p>
+        <motion.p {...item(4)} className="mt-5 font-mono text-xs text-muted sm:text-sm">
+          <span className="text-faint">Working on </span>
+          <span className="text-faint">→ </span>
+          <Typer />
+        </motion.p>
 
-        <motion.div {...item(4)} className="mt-10 flex flex-wrap items-center gap-3">
+        <motion.div {...item(5)} className="mt-9 flex flex-wrap items-center gap-3">
           <a href="#publications" className={`${btn} bg-fg text-bg hover:opacity-90`}>
             View Research <ArrowRight className="h-4 w-4" aria-hidden />
           </a>
@@ -49,9 +125,28 @@ export function Hero() {
           <a href="#contact" className={`${btn} text-muted hover:text-fg`}>
             <Mail className="h-4 w-4" aria-hidden /> Contact Me
           </a>
+          <button
+            onClick={() => window.dispatchEvent(new Event("open-command"))}
+            className={`${btn} hidden border border-line text-muted hover:border-line-strong hover:text-fg sm:inline-flex`}
+            aria-label="Search this site (Command or Control K)"
+          >
+            <Search className="h-4 w-4" aria-hidden /> Search <span className="kbd ml-1">⌘K</span>
+          </button>
         </motion.div>
 
-        <motion.div {...item(5)} className="mt-10">
+        <motion.dl {...item(6)} className="mt-10 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="bg-bg/70 px-4 py-3 backdrop-blur-sm">
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="text-2xl font-semibold tracking-tight text-fg">
+                <CountUp to={s.value} />
+              </dd>
+              <dd className="mt-0.5 text-xs text-muted">{s.label}</dd>
+            </div>
+          ))}
+        </motion.dl>
+
+        <motion.div {...item(7)} className="mt-8">
           <SocialLinks />
         </motion.div>
       </div>

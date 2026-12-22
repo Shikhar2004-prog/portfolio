@@ -1,4 +1,6 @@
-import { Mail, GraduationCap, Handshake, FlaskConical, Cpu, MessagesSquare } from "lucide-react";
+"use client";
+import { useState } from "react";
+import { Check, Copy, Mail, GraduationCap, Handshake, FlaskConical, Cpu, MessagesSquare } from "lucide-react";
 import { Section, Reveal } from "./ui";
 import { SocialLinks } from "./SocialLinks";
 import { site } from "@/content/site";
@@ -12,6 +14,18 @@ const topics = [
 ];
 
 export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* clipboard blocked: do nothing */
+    }
+  };
+
   return (
     <Section id="contact" eyebrow="09 — Contact" title="Let's talk research.">
       <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
@@ -29,6 +43,17 @@ export function Contact() {
               ) : (
                 <span className="placeholder-chip inline-flex h-11 items-center gap-2 px-5 text-sm" title="Set email in src/content/site.ts"><Mail className="h-4 w-4" aria-hidden /> Email address to be added</span>
               )}
+              {site.email && (
+                <button
+                  onClick={copyEmail}
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-line-strong px-4 text-sm text-fg transition-colors hover:border-accent hover:text-accent"
+                  aria-label={copied ? "Email address copied" : "Copy email address"}
+                >
+                  {copied ? <Check className="h-4 w-4 text-accent" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
+                  {copied ? "Copied" : "Copy email"}
+                </button>
+              )}
+              <span className="sr-only" role="status" aria-live="polite">{copied ? "Email address copied to clipboard" : ""}</span>
             </div>
             <SocialLinks className="mt-6" />
           </div>

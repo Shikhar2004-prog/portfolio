@@ -2,11 +2,15 @@
 import { Section, Reveal, spot } from "./ui";
 import { interests } from "@/content/profile";
 import { Icon } from "@/lib/icons";
+import { ResearchGraph } from "./ResearchGraph";
 
 export function Interests() {
   return (
     <Section id="research" eyebrow="02 — Research interests" title="Where my attention goes."
-      intro="Reliable document understanding is the core. Multimodal and medical AI extend it.">
+      intro="Reliable document understanding is the core. Multimodal and medical AI extend it. The map below links each theme to my papers.">
+      <Reveal className="mb-6">
+        <ResearchGraph />
+      </Reveal>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {interests.map((it, i) => (
           <li key={it.id}>
