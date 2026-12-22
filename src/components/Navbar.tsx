@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { navItems, site } from "@/content/site";
 import { ThemeToggle } from "./ThemeToggle";
 import { Logo } from "./Logo";
+import { CommandPalette } from "./CommandPalette";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -15,7 +16,10 @@ export function Navbar() {
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.2 });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      if (window.scrollY < 240) setActive("");
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -56,13 +60,16 @@ export function Navbar() {
           <Logo className="h-6 w-6" />
           <span>{site.name}</span>
         </a>
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex">
           {navItems.map((n) => (
             <li key={n.id}>
               <a
                 href={`#${n.id}`}
                 aria-current={active === n.id ? "true" : undefined}
-                className={cn("rounded-md px-3 py-1.5 text-[0.82rem] transition-colors", active === n.id ? "text-fg" : "text-muted hover:text-fg")}
+                className={cn(
+                  "rounded-md px-2.5 py-1.5 text-[0.82rem] transition-colors",
+                  active === n.id ? "bg-fg/[0.07] text-fg" : "text-muted hover:text-fg"
+                )}
               >
                 {n.label}
               </a>
@@ -70,6 +77,20 @@ export function Navbar() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
+          <button
+            onClick={() => window.dispatchEvent(new Event("open-command"))}
+            aria-label="Search this site (Control K)"
+            className="hidden h-9 items-center gap-2 rounded-lg border border-line px-3 text-xs text-muted transition-colors hover:border-line-strong hover:text-fg sm:inline-flex"
+          >
+            <Search className="h-3.5 w-3.5" aria-hidden /> Search <span className="kbd">⌘K</span>
+          </button>
+          <button
+            onClick={() => window.dispatchEvent(new Event("open-command"))}
+            aria-label="Search this site (Control K)"
+            className="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition-colors hover:border-line-strong hover:text-fg sm:hidden"
+          >
+            <Search className="h-4 w-4" aria-hidden />
+          </button>
           <ThemeToggle />
           <button
             className="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted hover:text-fg lg:hidden"
@@ -104,6 +125,7 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+      <CommandPalette />
     </header>
   );
 }
