@@ -22,8 +22,7 @@ export const publications: Publication[] = [
   {
     id: "bhasha-mfgcn",
     title: "Multi-Feature Graph Convolutional Network for Hindi OCR Verification",
-    authors: ["Shikhar Dubey"],
-    authorsIncomplete: true,
+    authors: ["Shikhar Dubey", "S. Behera", "S. Mittal", "M. Ravikiran", "Nitin Kumar", "Saurabh Shigwan", "Rohit Saluja"],
     venue: "BHASHA Workshop, AACL-IJCNLP 2025",
     year: 2025,
     status: "accepted",
@@ -37,8 +36,7 @@ export const publications: Publication[] = [
   {
     id: "focus",
     title: "FOCUS: Facilitating Low-Resolution OCR Confirmation with Unsupervised Systems",
-    authors: ["Shikhar Dubey"],
-    authorsIncomplete: true,
+    authors: ["Shikhar Dubey", "Praveen Tiwari", "Manikandan Ravikiran", "Rohit Saluja"],
     venue: "MBCC 2025 (Mind, Brain and Consciousness Conference), IIT Mandi",
     year: 2025,
     status: "accepted",
@@ -51,8 +49,7 @@ export const publications: Publication[] = [
   {
     id: "udp-gat-visapp",
     title: "UDP-GAT: Unsupervised OCR Verification via Data Programming and Graph Attention Networks",
-    authors: ["Shikhar Dubey"],
-    authorsIncomplete: true,
+    authors: ["Shikhar Dubey", "Nitin Kumar", "Saurabh Shigwan", "Rohit Saluja"],
     venue: "VISAPP 2027",
     year: 2027,
     status: "accepted",
