@@ -1,7 +1,7 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, FileText, Link2, Code2, Search } from "lucide-react";
+import { Check, ChevronDown, Copy, FileText, Link2, Code2, Search } from "lucide-react";
 import { Section, Reveal, StatusBadge, Tag, LinkChip, Todo } from "./ui";
 import { publications, pubFilters, statusMeta } from "@/content/publications";
 import type { Publication, PubStatus } from "@/content/types";
@@ -9,9 +9,42 @@ import { cn } from "@/lib/utils";
 
 const order: Record<PubStatus, number> = { accepted: 0, "major-revision": 1, "under-review": 2, submitted: 3, ongoing: 4 };
 
+const JOURNAL_VENUE = /journal|letters|annals|j\s*i\s*i\s*p|ijidar/i;
+
+export function bibtexFor(p: Publication) {
+  const first = (p.authors[0] ?? "dubey").replace(/[^A-Za-z]/g, "").toLowerCase() || "dubey";
+  const key = `${first}${p.year ?? ""}${p.id.replace(/[^a-z0-9]/gi, "")}`;
+  const authors = p.authors.map((a) => a.replace(/\*/g, "").trim()).join(" and ");
+  const isArticle = JOURNAL_VENUE.test(p.venue);
+  const doi = p.doi.replace(/^https?:\/\/doi\.org\//i, "");
+  const rows = [
+    `@${isArticle ? "article" : "inproceedings"}{${key},`,
+    `  title = {${p.title}},`,
+    `  author = {${authors}},`,
+    `  ${isArticle ? "journal" : "booktitle"} = {${p.venue}},`,
+    `  year = {${p.year ?? ""}},`,
+    doi ? `  doi = {${doi}},` : null,
+    doi ? `  url = {https://doi.org/${doi}},` : p.pdf ? `  url = {${p.pdf}},` : null,
+    `}`,
+  ].filter(Boolean);
+  return rows.join("\n");
+}
+
 function PubCard({ p, open, onToggle }: { p: Publication; open: boolean; onToggle: () => void }) {
+  const [copied, setCopied] = useState(false);
+
+  const copyBibtex = async () => {
+    try {
+      await navigator.clipboard.writeText(bibtexFor(p));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* clipboard blocked: do nothing */
+    }
+  };
+
   return (
-    <article className={cn("card transition-shadow", open && "border-line-strong")}>
+    <article id={`pubcard-${p.id}`} className={cn("card scroll-mt-24 transition-shadow", open && "border-line-strong")}>
       <button onClick={onToggle} aria-expanded={open} aria-controls={`pub-${p.id}`} className="flex w-full items-start gap-4 p-5 text-left sm:p-6">
         <div className="min-w-0 flex-1">
           <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -44,6 +77,14 @@ function PubCard({ p, open, onToggle }: { p: Publication; open: boolean; onToggl
                 <LinkChip href={p.doi} label="DOI" icon={<Link2 className="h-3.5 w-3.5" aria-hidden />}>DOI</LinkChip>
                 <LinkChip href={p.code} label="Code" icon={<Code2 className="h-3.5 w-3.5" aria-hidden />}>Code</LinkChip>
                 {p.projectId && <LinkChip href={`#project-${p.projectId}`} external={false} label="Project">Project overview</LinkChip>}
+                <button
+                  onClick={copyBibtex}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-accent hover:text-accent"
+                  aria-label={copied ? "BibTeX copied" : `Copy BibTeX citation for ${p.title}`}
+                >
+                  {copied ? <Check className="h-3.5 w-3.5 text-accent" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
+                  {copied ? "BibTeX copied" : "Cite (BibTeX)"}
+                </button>
               </div>
               <p className="mt-4 text-xs text-faint">{statusMeta[p.status].description}.</p>
             </div>
@@ -58,6 +99,19 @@ export function Publications() {
   const [filter, setFilter] = useState<(typeof pubFilters)[number]>("All Publications");
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>("locus");
+
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (!id || !publications.some((p) => p.id === id)) return;
+      setFilter("All Publications");
+      setQuery("");
+      setOpenId(id);
+      window.setTimeout(() => document.getElementById(`pubcard-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 380);
+    };
+    window.addEventListener("open-pub", onOpen);
+    return () => window.removeEventListener("open-pub", onOpen);
+  }, []);
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -90,7 +144,10 @@ export function Publications() {
         </label>
       </Reveal>
 
-      <p className="sr-only" role="status" aria-live="polite">{list.length} publications shown</p>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-faint">
+        <p role="status" aria-live="polite">Showing {list.length} of {publications.length} entries</p>
+        <p className="hidden sm:block">Open a card for the abstract, links and a BibTeX citation.</p>
+      </div>
       <ul className="space-y-3">
         <AnimatePresence mode="popLayout" initial={false}>
           {list.map((p) => (

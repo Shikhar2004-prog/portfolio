@@ -48,6 +48,7 @@ export const recognition: Recognition[] = [
   { year: "2025", title: "Best Paper Award", venue: "BHASHA Workshop, AACL-IJCNLP 2025", status: "awarded", detail: "Multi-Feature GCN for Hindi OCR Verification." },
   { year: "2025", title: "Research Paper Award", venue: "MBCC 2025, IIT Mandi", status: "awarded", detail: "FOCUS: Unsupervised OCR Verification." },
   { year: "2027", title: "Three VISAPP 2027 paper acceptances", venue: "VISAPP 2027", status: "accepted", detail: "UDP-GAT: Unsupervised OCR Verification via Data Programming and Graph Attention Networks; Pixels over Priors; and Right Answer, Wrong Pixels? Matched-Twin Counterfactuals." },
+  { year: "2027", title: "HEALTHINF 2027 acceptance", venue: "HEALTHINF 2027 (BIOSTEC 2027)", status: "accepted", detail: "Learning Whom to Trust: Label-Free Anchored Aggregation of Radiology Report Metrics." },
   { year: "2025", title: "Workshop Speaker", venue: "ICVGIP", status: "awarded", detail: "Presented OCR verification pipelines and document intelligence." },
   { year: "—", title: "Competitive programming", venue: "CodeChef · LeetCode", status: "awarded", detail: "CodeChef 4-Star; Global Rank 9 in a CodeChef Starter Contest; LeetCode rating 1711 (top 11%); 500+ problems solved." },
   { year: "—", title: "National Science Olympiad", venue: "Science Olympiad", status: "awarded", detail: "City Rank 1." },
