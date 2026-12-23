@@ -58,7 +58,6 @@ export const projects: Project[] = [
     github: "",
     demo: {
       url: "/portfolio/demos/udpgat/index.html",
-      video: "/portfolio/demos/udpgat/udpgat_explainer.mp4",
       title: "UDP-GAT live demo",
       description:
         "Real outputs of UDP-GAT on 180 Mozhi-Hindi test words: 60 real-word errors, 60 non-word errors and 60 correct words. Inspect any word akshara by akshara, switch between no labels, 10% labels and all labels, and compare with a dictionary, Snorkel, MFGCN, ByT5 and two vision-language models.",

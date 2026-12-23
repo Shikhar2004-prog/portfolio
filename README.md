@@ -24,7 +24,7 @@ Publication status values: `accepted`, `major-revision`, `under-review`, `submit
 - LOCUS: `public/demos/locus/` → `/portfolio/demos/locus/index.html`
 - UDP-GAT (Hindi): `public/demos/udpgat/` → `/portfolio/demos/udpgat/index.html`
 
-Each demo is a self-contained static page (shown in an iframe on the site), plus an explainer video. Add a `demo` field in `src/content/projects.ts` to show one.
+Each demo is a self-contained static page (shown in an iframe on the site). Add a `demo` field in `src/content/projects.ts` to show one.
 
 ## CV
 `public/cv.pdf` is generated from `scripts/make-cv.py` (`python3 scripts/make-cv.py`). Edit the script and re-run it to update the CV, keeping the file name `cv.pdf`.

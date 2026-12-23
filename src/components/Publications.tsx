@@ -66,6 +66,13 @@ function PubCard({ p, open, onToggle }: { p: Publication; open: boolean; onToggl
         </div>
         <ChevronDown className={cn("mt-1 h-5 w-5 shrink-0 text-faint transition-transform", open && "rotate-180")} aria-hidden />
       </button>
+      {(p.pdf || p.doi || p.code) && (
+        <div className="flex flex-wrap gap-2 px-5 pb-5 sm:px-6">
+          {p.pdf && <LinkChip href={p.pdf} label="Paper" icon={<FileText className="h-3.5 w-3.5" aria-hidden />}>Paper</LinkChip>}
+          {p.doi && <LinkChip href={p.doi} label="DOI" icon={<Link2 className="h-3.5 w-3.5" aria-hidden />}>DOI</LinkChip>}
+          {p.code && <LinkChip href={p.code} label="Code" icon={<Code2 className="h-3.5 w-3.5" aria-hidden />}>Code</LinkChip>}
+        </div>
+      )}
       <AnimatePresence initial={false}>
         {open && (
           <motion.div id={`pub-${p.id}`} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
@@ -73,9 +80,6 @@ function PubCard({ p, open, onToggle }: { p: Publication; open: boolean; onToggl
               <p className="text-sm leading-relaxed text-muted">{p.abstract}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">{p.areas.map((a) => <Tag key={a}>{a}</Tag>)}</div>
               <div className="mt-5 flex flex-wrap gap-2">
-                <LinkChip href={p.pdf} label="PDF" icon={<FileText className="h-3.5 w-3.5" aria-hidden />}>PDF</LinkChip>
-                <LinkChip href={p.doi} label="DOI" icon={<Link2 className="h-3.5 w-3.5" aria-hidden />}>DOI</LinkChip>
-                <LinkChip href={p.code} label="Code" icon={<Code2 className="h-3.5 w-3.5" aria-hidden />}>Code</LinkChip>
                 {p.projectId && <LinkChip href={`#project-${p.projectId}`} external={false} label="Project">Project overview</LinkChip>}
                 <button
                   onClick={copyBibtex}
@@ -146,7 +150,7 @@ export function Publications() {
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-faint">
         <p role="status" aria-live="polite">Showing {list.length} of {publications.length} entries</p>
-        <p className="hidden sm:block">Open a card for the abstract, links and a BibTeX citation.</p>
+        <p className="hidden sm:block">Open a card for the abstract and a BibTeX citation.</p>
       </div>
       <ul className="space-y-3">
         <AnimatePresence mode="popLayout" initial={false}>

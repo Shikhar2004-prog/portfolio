@@ -1,0 +1,28 @@
+name: Patch UDP-GAT demo page
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove video from demo page
+        run: |
+          python3 - <<'PY'
+          p = "public/demos/udpgat/index.html"
+          s = open(p, encoding="utf-8").read()
+          a = '    <video id="vid" controls preload="metadata" src="udpgat_explainer.mp4"></video>\n'
+          b = 'video { width: 100%; max-width: 100%; border-radius: 8px; border: 1px solid var(--line); background: #000; }\n'
+          c = '  const vid = document.getElementById("vid"); vid.addEventListener("error", () => { vid.hidden = true; });\n'
+          s = s.replace(a, "").replace(b, "").replace(c, "")
+          open(p, "w", encoding="utf-8").write(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/demos/udpgat/index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Remove video from UDP-GAT demo page"
+          git push
