@@ -1,0 +1,291 @@
+<title>UDP-GAT Word Inspector</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a scanner bench. Word list on the left, the word under inspection on the right, segment by segment. */
+:root {
+  --bg: #eef1f4;          /* scanner-glass grey, cool */
+  --panel: #ffffff;
+  --ink: #18202b;
+  --muted: #5d6877;
+  --line: #d5dbe3;
+  --accent: #2f4fb3;      /* ink blue: the rendering */
+  --accent-soft: #e3e9fa;
+  --good: #1f7a4d; --good-soft: #dff2e7;
+  --bad: #b3302f;  --bad-soft: #fae3e1;
+  --heat0: #f3f5f8; --heat1: #c23b2a;
+  --f-display: "Tiro Devanagari Hindi", Georgia, serif;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161c; --panel: #1b2129; --ink: #e6eaf0; --muted: #98a3b3; --line: #2c3540;
+  --accent: #8ea6f2; --accent-soft: #232d48; --good: #6fcf9a; --good-soft: #17322a; --bad: #f08a7f; --bad-soft: #3a1f1e;
+  --heat0: #222a33; --heat1: #e0604c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161c; --panel: #1b2129; --ink: #e6eaf0; --muted: #98a3b3; --line: #2c3540;
+  --accent: #8ea6f2; --accent-soft: #232d48; --good: #6fcf9a; --good-soft: #17322a; --bad: #f08a7f; --bad-soft: #3a1f1e;
+  --heat0: #222a33; --heat1: #e0604c; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; }
+.brand h1 { font: 400 clamp(26px, 4vw, 36px)/1.1 var(--f-display); margin: 0; text-wrap: balance; }
+.brand p { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
+nav.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+nav.tabs a { font: 500 13px var(--f-body); letter-spacing: .02em; color: var(--muted); text-decoration: none; padding: 7px 12px; border-radius: 6px; }
+nav.tabs a[aria-current="page"] { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+nav.tabs a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* inspector */
+.bench { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 820px) { .bench { grid-template-columns: 1fr; } }
+.list { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.filters { display: grid; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); }
+.filters input, .filters select { font: 14px var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; width: 100%; }
+.count { font: 12px var(--f-mono); color: var(--muted); }
+.items { max-height: 640px; overflow-y: auto; }
+@media (max-width: 820px) { .items { max-height: 300px; } }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 9px 12px; cursor: pointer; color: var(--ink); font: inherit; }
+.item:hover { background: var(--bg); }
+.item[aria-selected="true"] { background: var(--accent-soft); }
+.item .w { font: 20px/1.2 var(--f-display); }
+.item .k { font: 11px var(--f-mono); color: var(--muted); grid-column: 1; }
+.item .v { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.dot.ok { background: var(--good); } .dot.no { background: var(--bad); }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 18px; min-width: 0; }
+.eyebrow { font: 500 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; align-items: end; }
+.readout .img { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 6px; display: inline-block; }
+.readout .img img { height: 64px; width: auto; image-rendering: pixelated; display: block; }
+.big { font: 34px/1.15 var(--f-display); }
+.big.err { color: var(--bad); }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 500 12px var(--f-body); padding: 3px 9px; border-radius: 999px; letter-spacing: .02em; }
+.pill.correct { background: var(--good-soft); color: var(--good); }
+.pill.incorrect { background: var(--bad-soft); color: var(--bad); }
+.pill.neutral { background: var(--accent-soft); color: var(--accent); }
+
+.segs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+.seg { display: grid; gap: 4px; justify-items: center; min-width: 74px; }
+.seg .pair { display: grid; gap: 3px; padding: 5px; border-radius: 6px; background: #fff; border: 2px solid var(--line); }
+.seg .pair img { height: 56px; width: auto; display: block; image-rendering: pixelated; }
+.seg .bar { width: 100%; height: 8px; border-radius: 4px; background: var(--heat0); overflow: hidden; }
+.seg .bar i { display: block; height: 100%; background: var(--heat1); }
+.seg .lab { font: 18px var(--f-display); }
+.seg .num { font: 11px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.seg.top .pair { border-color: var(--heat1); }
+
+.regime { display: flex; gap: 4px; flex-wrap: wrap; }
+.regime button { font: 500 13px var(--f-body); color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 11px; cursor: pointer; }
+.regime button[aria-pressed="true"] { color: var(--ink); background: var(--panel); border-color: var(--accent); }
+.heads { display: grid; gap: 8px; }
+.head { display: grid; grid-template-columns: 170px minmax(0, 1fr) 52px; gap: 10px; align-items: center; }
+@media (max-width: 520px) { .head { grid-template-columns: 110px minmax(0, 1fr) 46px; } }
+.head .t { font-size: 13px; color: var(--muted); }
+.track { position: relative; height: 12px; background: var(--heat0); border-radius: 6px; overflow: hidden; }
+.track i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 6px; }
+.track::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); opacity: .6; }
+.head .p { font: 13px var(--f-mono); text-align: right; font-variant-numeric: tabular-nums; }
+.verdict { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.others { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+.other { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+/* other views */
+section.view { display: grid; gap: 18px; }
+.prose { max-width: 70ch; }
+.prose h2 { font: 400 26px/1.2 var(--f-display); margin: 0 0 6px; text-wrap: balance; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+.step b { font: 500 12px var(--f-mono); color: var(--accent); display: block; margin-bottom: 4px; }
+.step p { margin: 0; font-size: 14px; }
+video { width: 100%; max-width: 100%; border-radius: 8px; border: 1px solid var(--line); background: #000; }
+.chart { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-x: auto; }
+.chart svg { display: block; min-width: 560px; width: 100%; height: auto; }
+.chart text { fill: var(--ink); font: 12px var(--f-body); }
+.chart .tick { fill: var(--muted); font: 11px var(--f-mono); }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.kv div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+.kv strong { display: block; font: 28px/1.1 var(--f-display); font-variant-numeric: tabular-nums; }
+.kv span { font-size: 13px; color: var(--muted); }
+a { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .track i, .seg .bar i { transition: width .35s ease; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Looks right, reads wrong</h1>
+      <p>UDP-GAT checks Hindi OCR by comparing each scanned akshara with a rendering of what the OCR read. Explore real test words and the model's real predictions.</p>
+    </div>
+    <nav class="tabs" aria-label="Views">
+      <a href="#inspect" data-view="inspect">Word inspector</a>
+      <a href="#how" data-view="how">How it works</a>
+      <a href="#results" data-view="results">Results</a>
+      <a href="#paper" data-view="paper">Paper</a>
+    </nav>
+  </header>
+
+  <!-- INSPECTOR -->
+  <section class="view" id="v-inspect">
+    <div class="bench">
+      <aside class="list" aria-label="Test words">
+        <div class="filters">
+          <label class="eyebrow" for="f-kind">Show</label>
+          <select id="f-kind">
+            <option value="all">All sampled words</option>
+            <option value="real-word error">Real-word errors</option>
+            <option value="non-word error">Non-word errors</option>
+            <option value="correct">Correctly read words</option>
+          </select>
+          <input id="f-q" type="search" placeholder="Search Devanagari or word id" aria-label="Search">
+          <span class="count" id="f-count"></span>
+        </div>
+        <div class="items" id="items" role="listbox" aria-label="Words"></div>
+      </aside>
+      <article class="card" id="card" aria-live="polite"></article>
+    </div>
+    <p class="note" id="sample-note"></p>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="view" id="v-how" hidden>
+    <div class="prose">
+      <h2>From a blurred scan to a verdict</h2>
+      <p>A real-word error is an OCR mistake that is still a valid Hindi word, so a dictionary or a language model accepts it. The scan still shows the difference. UDP-GAT makes that difference measurable, akshara by akshara.</p>
+    </div>
+    <video id="vid" controls preload="metadata" src="udpgat_explainer.mp4"></video>
+    <div class="steps">
+      <div class="step"><b>1 · Read</b><p>Tesseract reads the 4× down-sampled word image (about 75 DPI).</p></div>
+      <div class="step"><b>2 · Render</b><p>The OCR text is drawn in a Devanagari font with complex-script shaping, so conjuncts and matras sit where print puts them.</p></div>
+      <div class="step"><b>3 · Segment</b><p>Scan and rendering are cut into aligned aksharas. A small CNN embeds every segment.</p></div>
+      <div class="step"><b>4 · Graph</b><p>Each scan–rendering pair becomes a node of a line graph, linked to its neighbours.</p></div>
+      <div class="step"><b>5 · Vote</b><p>53 label-free rules vote on the graph. A graphical model learns how far to trust each rule.</p></div>
+      <div class="step"><b>6 · Decide</b><p>A GATv2 network is trained jointly with the graphical model. Their averaged probability flags the word. Labels, when available, join the same loss.</p></div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="view" id="v-results" hidden>
+    <div class="prose">
+      <h2>Results on the Mozhi-Hindi test pages</h2>
+      <p>1,632 test words from 182 pages, 52.5% misread by Tesseract. F1 of the INCORRECT class, mean of 5 seeds; deterministic baselines run once.</p>
+    </div>
+    <div class="kv">
+      <div><strong>0.854</strong><span>F1 with no labels, best label-free method</span></div>
+      <div><strong>84%</strong><span>real-word errors caught with no labels (a dictionary catches 0%)</span></div>
+      <div><strong>0.907</strong><span>F1 with 688 labels, above MFGCN with all 6,883 (0.834)</span></div>
+      <div><strong>0.965</strong><span>F1 with all labels, above ByT5 trained on 80K labels (0.922)</span></div>
+    </div>
+    <div class="chart" id="chart" role="img" aria-label="F1 by method"></div>
+  </section>
+
+  <!-- PAPER -->
+  <section class="view" id="v-paper" hidden>
+    <div class="prose">
+      <h2>Looks Right, Reads Wrong: Catching Real-Word Errors in Low-Resolution Hindi Optical Character Recognition with Graph Attention and Data Programming</h2>
+      <p>Shikhar Dubey · Intelligent System, School of Computing and Electrical Engineering, IIT Mandi · submitted to IET Image Processing (under review).</p>
+      <p>This page shows the real outputs of the saved model runs (seed 0). Data: Mozhi-Hindi (CC BY 4.0) and Book-729.</p>
+      <p>Earlier work: MFGCN, <em>Multi-Feature Graph Convolution Network for Hindi OCR Verification</em> (BHASHA 2025, <a href="https://aclanthology.org/2025.bhasha-1.1" target="_blank" rel="noopener">ACL Anthology</a>) and FOCUS (Mind, Brain, and Consciousness Conference 2025). Profile: <a href="https://scholar.google.com/citations?user=hbCLNJEAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://orcid.org/0009-0001-9035-4392" target="_blank" rel="noopener">ORCID</a>.</p>
+    </div>
+  </section>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  const W = window.DEMO_WORDS || [], META = window.DEMO_META || {};
+  const REG = [["unsup", "No labels"], ["semi_frac0.1", "10% labels"], ["sup", "All labels"]];
+  const KSHORT = { "real-word error": "real-word error", "non-word error": "non-word error", "correct": "read correctly" };
+  let regime = "unsup", sel = null;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function right(w, pred) { return pred === w.label; }
+
+  function renderList() {
+    const k = $("#f-kind").value, q = $("#f-q").value.trim();
+    const rows = W.filter((w) => (k === "all" || w.kind === k) && (!q || w.ocr.includes(q) || w.gt.includes(q) || w.id.includes(q)));
+    $("#f-count").textContent = rows.length + " of " + W.length + " words";
+    $("#items").innerHTML = rows.map((w) => {
+      const ok = right(w, w.udp[regime].pred);
+      return '<button class="item" role="option" data-id="' + w.id + '" aria-selected="' + (sel && sel.id === w.id) + '">' +
+        '<span class="w">' + esc(w.ocr) + '</span><span class="k">' + w.kind + ' · #' + w.id + '</span>' +
+        '<span class="v" title="UDP-GAT verdict ' + (ok ? "matches" : "does not match") + ' the ground truth"><i class="dot ' + (ok ? "ok" : "no") + '"></i></span></button>';
+    }).join("");
+  }
+
+  function renderCard() {
+    const w = sel; if (!w) { $("#card").innerHTML = '<p class="note">Pick a word on the left.</p>'; return; }
+    const u = w.udp[regime], wrong = w.label === 1, ok = right(w, u.pred);
+    const mx = META.mm_max || 1;
+    const valid = w.segs.filter((s) => s.mm != null);
+    const top = valid.length ? valid.reduce((a, b) => (b.mm > a.mm ? b : a)) : null;
+    const segs = w.segs.map((s) => {
+      const pct = s.mm == null ? 0 : Math.min(100, (100 * s.mm) / mx);
+      return '<div class="seg' + (s === top && valid.length > 1 ? " top" : "") + '"><div class="pair"><img alt="scan segment" src="' + s.real + '"><img alt="rendered segment" src="' + s.syn + '"></div>' +
+        '<div class="bar" title="embedding distance"><i style="width:' + pct.toFixed(0) + '%"></i></div>' +
+        '<span class="lab">' + esc(s.ak) + '</span><span class="num">' + (s.mm == null ? "–" : s.mm.toFixed(1)) + '</span></div>';
+    }).join("");
+    const head = (t, p) => '<div class="head"><span class="t">' + t + '</span><span class="track"><i style="width:' + (100 * p).toFixed(0) + '%"></i></span><span class="p">' + p.toFixed(2) + '</span></div>';
+    const others = Object.entries(w.base).filter(([, v]) => v != null).map(([n, v]) => {
+      const good = v === w.label;
+      return '<div class="other"><span>' + n + '</span><span class="pill ' + (v ? "incorrect" : "correct") + '">' + (v ? "flags" : "accepts") + ' <i class="dot ' + (good ? "ok" : "no") + '"></i></span></div>';
+    }).join("");
+    $("#card").innerHTML =
+      '<div class="readout">' +
+        '<div><p class="eyebrow">Scan, 4× low resolution</p><span class="img"><img alt="low-resolution scan" src="' + w.scan + '"></span></div>' +
+        '<div><p class="eyebrow">Tesseract read</p><div class="big' + (wrong ? " err" : "") + '">' + esc(w.ocr) + '</div><span class="note">confidence ' + w.conf.toFixed(0) + '</span></div>' +
+        '<div><p class="eyebrow">Ground truth</p><div class="big">' + esc(w.gt) + '</div><span class="pill ' + (wrong ? "incorrect" : "correct") + '">' + KSHORT[w.kind] + '</span></div>' +
+        '<div><p class="eyebrow">Rendered OCR</p><span class="img"><img alt="shaped rendering of the OCR output" src="' + w.render + '"></span></div>' +
+      '</div>' +
+      '<div><p class="eyebrow">Akshara by akshara: scan (top) vs rendering (bottom), red bar = embedding distance</p><div class="segs">' + segs + '</div></div>' +
+      '<div><p class="eyebrow">UDP-GAT decision</p><div class="regime" role="group" aria-label="Training labels">' +
+        REG.map(([k, n]) => '<button type="button" data-reg="' + k + '" aria-pressed="' + (k === regime) + '">' + n + '</button>').join("") + '</div></div>' +
+      '<div class="heads">' + head("GATv2 head", u.gat) + head("Graphical-model head", u.gm) + head("Joint probability", u.p) + '</div>' +
+      '<div class="verdict"><span class="pill ' + (u.pred ? "incorrect" : "correct") + '">UDP-GAT says ' + (u.pred ? "INCORRECT" : "CORRECT") + '</span>' +
+        '<span class="pill neutral">' + (ok ? "matches the ground truth" : "does not match the ground truth") + '</span></div>' +
+      '<div><p class="eyebrow">Other detectors on the same word</p><div class="others">' + others + '</div></div>';
+    document.querySelectorAll("#card [data-reg]").forEach((b) => b.addEventListener("click", () => { regime = b.dataset.reg; renderCard(); renderList(); }));
+  }
+
+  $("#items").addEventListener("click", (e) => { const b = e.target.closest(".item"); if (!b) return; sel = W.find((w) => w.id === b.dataset.id); renderList(); renderCard(); });
+  $("#f-kind").addEventListener("change", renderList);
+  $("#f-q").addEventListener("input", renderList);
+
+  // results chart (Mozhi test F1, from the paper's main table)
+  const R = [["UDP-GAT, all labels", .965, "o"], ["ByT5-base, 80K text labels", .922, "b"], ["UDP-GAT, 10% labels", .907, "o"], ["Byte BiLSTM, 80K", .898, "b"],
+    ["UDP-GAT, no labels", .854, "o"], ["MFGCN, all labels", .834, "b"], ["Snorkel, same 53 rules", .830, "b"], ["Dictionary check", .824, "b"],
+    ["Qwen2.5-VL-7B second reader", .808, "b"], ["Llama-3.1-8B (text)", .786, "b"], ["Tesseract confidence", .738, "b"], ["Qwen2-VL-2B", .725, "b"], ["GMM clustering", .695, "b"]];
+  (function chart() {
+    const rowH = 26, left = 210, w = 700, x0 = 0.6, x1 = 1.0, sx = (v) => left + ((v - x0) / (x1 - x0)) * (w - left - 50), h = R.length * rowH + 34;
+    let s = '<svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">';
+    for (let t = 0.6; t <= 1.0001; t += 0.1) { const x = sx(t); s += '<line x1="' + x + '" x2="' + x + '" y1="4" y2="' + (h - 24) + '" stroke="var(--line)"/><text class="tick" x="' + x + '" y="' + (h - 8) + '" text-anchor="middle">' + t.toFixed(1) + '</text>'; }
+    R.forEach(([n, v, k], i) => { const y = 8 + i * rowH;
+      s += '<text x="' + (left - 10) + '" y="' + (y + 13) + '" text-anchor="end">' + n + '</text>' +
+        '<rect x="' + sx(x0) + '" y="' + y + '" width="' + (sx(v) - sx(x0)) + '" height="16" rx="3" fill="' + (k === "o" ? "var(--accent)" : "var(--muted)") + '" opacity="' + (k === "o" ? 1 : .55) + '"/>' +
+        '<text class="tick" x="' + (sx(v) + 6) + '" y="' + (y + 13) + '">' + v.toFixed(3) + '</text>'; });
+    $("#chart").innerHTML = s + "</svg>";
+  })();
+
+  // views
+  const views = ["inspect", "how", "results", "paper"];
+  function show() {
+    const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inspect";
+    views.forEach((x) => { document.getElementById("v-" + x).hidden = x !== v; });
+    document.querySelectorAll("nav.tabs a").forEach((a) => a.setAttribute("aria-current", a.dataset.view === v ? "page" : "false"));
+  }
+  window.addEventListener("hashchange", show); show();
+  const vid = document.getElementById("vid"); vid.addEventListener("error", () => { vid.hidden = true; });
+
+  $("#sample-note").textContent = (META.note || "") + " Green dot: UDP-GAT's verdict matches the ground truth; red: it does not. The model's misses are included.";
+  sel = W.find((w) => w.kind === "real-word error" && w.udp.unsup.pred === 1) || W[0];
+  $("#f-kind").value = "real-word error";
+  renderList(); renderCard();
+})();
+</script>
