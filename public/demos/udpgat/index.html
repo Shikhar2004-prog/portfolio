@@ -104,7 +104,6 @@ section.view { display: grid; gap: 18px; }
 .step { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
 .step b { font: 500 12px var(--f-mono); color: var(--accent); display: block; margin-bottom: 4px; }
 .step p { margin: 0; font-size: 14px; }
-video { width: 100%; max-width: 100%; border-radius: 8px; border: 1px solid var(--line); background: #000; }
 .chart { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-x: auto; }
 .chart svg { display: block; min-width: 560px; width: 100%; height: auto; }
 .chart text { fill: var(--ink); font: 12px var(--f-body); }
@@ -159,7 +158,6 @@ a { color: var(--accent); }
       <h2>From a blurred scan to a verdict</h2>
       <p>A real-word error is an OCR mistake that is still a valid Hindi word, so a dictionary or a language model accepts it. The scan still shows the difference. UDP-GAT makes that difference measurable, akshara by akshara.</p>
     </div>
-    <video id="vid" controls preload="metadata" src="udpgat_explainer.mp4"></video>
     <div class="steps">
       <div class="step"><b>1 · Read</b><p>Tesseract reads the 4× down-sampled word image (about 75 DPI).</p></div>
       <div class="step"><b>2 · Render</b><p>The OCR text is drawn in a Devanagari font with complex-script shaping, so conjuncts and matras sit where print puts them.</p></div>
@@ -281,7 +279,6 @@ a { color: var(--accent); }
     document.querySelectorAll("nav.tabs a").forEach((a) => a.setAttribute("aria-current", a.dataset.view === v ? "page" : "false"));
   }
   window.addEventListener("hashchange", show); show();
-  const vid = document.getElementById("vid"); vid.addEventListener("error", () => { vid.hidden = true; });
 
   $("#sample-note").textContent = (META.note || "") + " Green dot: UDP-GAT's verdict matches the ground truth; red: it does not. The model's misses are included.";
   sel = W.find((w) => w.kind === "real-word error" && w.udp.unsup.pred === 1) || W[0];
