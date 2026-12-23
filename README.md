@@ -13,12 +13,18 @@ npm run build && npm start   # production build
 |---|---|
 | `site.ts` | Name, URL, email, Google Scholar / GitHub / LinkedIn, CV path, `showPlaceholders` |
 | `publications.ts` | Every paper. **To add one: copy an object, give it a new `id`, save.** Filters, counts, sorting update automatically |
-| `projects.ts` | Project cards + detail modals (problem, method, contributions, verified results, repo) |
+| `projects.ts` | Project cards + detail modals (problem, method, contributions, verified results, repo, optional `demo`) |
 | `profile.ts` | Research interests, skills, experience, awards, academic timeline |
 
 Conventions: an empty string `""` is a placeholder. Links render as disabled "to be added" chips until filled. Set `showPlaceholders: false` in `site.ts` to hide every placeholder once you're done.
 
 Publication status values: `accepted`, `major-revision`, `under-review`, `submitted`, `ongoing`.
+
+## Live demos
+- LOCUS: `public/demos/locus/` → `/portfolio/demos/locus/index.html`
+- UDP-GAT (Hindi): `public/demos/udpgat/` → `/portfolio/demos/udpgat/index.html`
+
+Each demo is a self-contained static page (shown in an iframe on the site), plus an explainer video. Add a `demo` field in `src/content/projects.ts` to show one.
 
 ## CV
 `public/cv.pdf` is generated from `scripts/make-cv.py` (`python3 scripts/make-cv.py`). Edit the script and re-run it to update the CV, keeping the file name `cv.pdf`.
