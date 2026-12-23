@@ -143,7 +143,6 @@ export const publications: Publication[] = [
     venue: "HEALTHINF 2027",
     year: 2027,
     status: "accepted",
-    year: 2027,
     note: "Accepted at HEALTHINF 2027",
     areas: ["Machine Learning", "Medical AI"],
     abstract:
