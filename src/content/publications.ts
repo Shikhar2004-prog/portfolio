@@ -97,20 +97,6 @@ export const publications: Publication[] = [
     pdf: "", doi: "", code: "",
   },
   {
-    id: "udp-gat-hindi",
-    title: "Looks Right, Reads Wrong: Catching Real-Word Errors in Low-Resolution Hindi Optical Character Recognition with Graph Attention and Data Programming (UDP-GAT, Hindi)",
-    authors: ["Shikhar Dubey"],
-    venue: "IET Image Processing",
-    year: 2026,
-    status: "under-review",
-    areas: ["OCR", "Graph Neural Networks", "Machine Learning", "Document Intelligence"],
-    abstract:
-      "A Devanagari-specific, shaping-aware verifier combining 53 labelling functions, a probabilistic graphical model and GATv2 under one objective. Catches 84% of real-word errors without labels; F1 0.965 fully supervised on Mozhi-Hindi.",
-    pdf: "", doi: "", code: "",
-    featured: true,
-    projectId: "udp-gat",
-  },
-  {
     id: "pop",
     title: "Pixels over Priors: Debiasing Vision-Language Readers of Degraded Devanagari Words (PoP)",
     authors: ["Shikhar Dubey"],
