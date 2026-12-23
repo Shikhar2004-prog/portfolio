@@ -38,6 +38,8 @@ export const projects: Project[] = [
     short: "Real-word error detection in low-resolution Hindi OCR",
     tagline: "Weak supervision, data programming and graph attention for Devanagari OCR",
     featured: true,
+    status: "under-review",
+    paperId: "udp-gat-hindi",
     problem:
       "In low-resolution Hindi (Devanagari) OCR, many mistakes are real words, so dictionary checks pass them, and labelled error data for supervised verification is scarce.",
     methodology: [
@@ -49,10 +51,18 @@ export const projects: Project[] = [
       "Without labels: F1 0.854 and 84% of real-word errors caught.",
       "With 688 labels: F1 0.907, above MFGCN trained on all labels.",
       "Fully supervised: F1 0.965 (87% caught at 2.5% false alarms).",
+      "Short version accepted at VISAPP 2027; extended Hindi paper under review at IET Image Processing.",
     ],
     tech: ["Python", "PyTorch", "GATv2", "Data programming", "Weak supervision"],
     results: [{ label: "F1, no labels", value: "0.854" }, { label: "F1, 688 labels", value: "0.907" }, { label: "F1, fully supervised", value: "0.965" }],
     github: "",
+    demo: {
+      url: "/portfolio/demos/udpgat/index.html",
+      video: "/portfolio/demos/udpgat/udpgat_explainer.mp4",
+      title: "UDP-GAT live demo",
+      description:
+        "Real outputs of UDP-GAT on 180 Mozhi-Hindi test words: 60 real-word errors, 60 non-word errors and 60 correct words. Inspect any word akshara by akshara, switch between no labels, 10% labels and all labels, and compare with a dictionary, Snorkel, MFGCN, ByT5 and two vision-language models.",
+    },
   },
   {
     id: "lbcp",

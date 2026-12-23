@@ -98,7 +98,7 @@ export function Projects() {
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <a href={p.demo!.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-accent/50 px-3 py-1.5 text-sm font-medium text-accent hover:bg-accent/10">Open full demo <ArrowUpRight className="h-4 w-4" aria-hidden /></a>
-                {p.demo!.video && <a href={p.demo!.video} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-sm text-muted hover:text-fg">Demo video (2.5 min)</a>}
+                {p.demo!.video && <a href={p.demo!.video} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-sm text-muted hover:text-fg">Demo video</a>}
               </div>
             </div>
             <iframe src={p.demo!.url} title={p.demo!.title} loading="lazy" className="mt-5 h-[78svh] min-h-[560px] w-full rounded-xl border border-line bg-white" />
