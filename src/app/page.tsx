@@ -1,35 +1,113 @@
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
-import { About } from "@/components/About";
-import { Interests } from "@/components/Interests";
-import { Publications } from "@/components/Publications";
-import { Projects } from "@/components/Projects";
-import { Experience } from "@/components/Experience";
-import { Skills } from "@/components/Skills";
-import { Recognition } from "@/components/Recognition";
-import { Journey } from "@/components/Journey";
-import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
+import type { ReactNode } from "react";
+import { site } from "@/content/site";
+import { publications } from "@/content/publications";
+import { projects } from "@/content/projects";
+import { experience, journey } from "@/content/profile";
+
+const accepted = publications.filter((p) => p.status === "accepted");
+
+function Links({ items }: { items: (ReactNode | false | "" | undefined)[] }) {
+  return (
+    <>
+      {items.filter(Boolean).map((item, i) => (
+        <span key={i}>{i > 0 ? " · " : ""}{item}</span>
+      ))}
+    </>
+  );
+}
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Marquee />
-        <About />
-        <Interests />
-        <Publications />
-        <Projects />
-        <Experience />
-        <Skills />
-        <Recognition />
-        <Journey />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <main className="page">
+      <header>
+        <h1>{site.fullName}</h1>
+        <p>{site.affiliation}</p>
+      </header>
+
+      <section>
+        <h2>About</h2>
+        <p>{site.intro}</p>
+        <p>
+          Email: <a href={`mailto:${site.email}`}>{site.email}</a> ·{" "}
+          <a href={site.links.googleScholar}>Google Scholar</a> ·{" "}
+          <a href={site.links.github}>GitHub</a> ·{" "}
+          <a href={site.links.linkedin}>LinkedIn</a> ·{" "}
+          <a href={site.cvPath}>CV (PDF)</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>Papers</h2>
+        <p>I have {accepted.length} accepted peer-reviewed papers.</p>
+        <ol>
+          {accepted.map((p) => (
+            <li key={p.id}>
+              <strong>{p.title}</strong>
+              <br />
+              <span className="muted small">
+                {p.authors.join(", ")} · {p.venue}
+                {p.venue.includes(String(p.year)) ? "" : `, ${p.year}`}
+                {p.note && !/^Accepted at/i.test(p.note) ? ` · ${p.note}` : ""}
+              </span>
+              <br />
+              <span className="small">
+                <Links
+                  items={[
+                    p.pdf && <a href={p.pdf}>Paper</a>,
+                    p.doi && <a href={p.doi}>DOI</a>,
+                    p.code && <a href={p.code}>Code</a>,
+                  ]}
+                />
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="muted small">
+          More papers are under review or in revision.
+        </p>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <ul>
+          {projects.map((p) => (
+            <li key={p.id}>
+              <strong>{p.title}</strong> — {p.short}.{" "}
+              <Links
+                items={[
+                  p.demo && <a href={p.demo.url}>Demo</a>,
+                  p.github && <a href={p.github}>Code</a>,
+                ]}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <ul>
+          {journey.map((e) => (
+            <li key={e.id}>
+              <strong>{e.title}</strong>
+              {e.place ? ` — ${e.place}` : ""}{" "}
+              <span className="muted small">({e.period})</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        {experience.map((e) => (
+          <p key={e.org}>
+            <strong>{e.role}</strong> — {e.org}{" "}
+            <span className="muted small">({e.period})</span>
+            <br />
+            {e.summary}
+          </p>
+        ))}
+      </section>
+    </main>
   );
 }

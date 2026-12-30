@@ -1,25 +1,13 @@
-/**
- * SITE-WIDE CONFIG — edit this file first.
- * Every value that is an empty string "" is a placeholder: the UI shows it as
- * "to be added" (or disables the link) until you fill it in.
- */
 export const site = {
-  name: "Shikhar",
   fullName: "Shikhar Dubey",
-  title: "AI/ML Researcher",
-  affiliation: "PhD, Computer Science and Engineering — IIT Mandi · Advisor: Dr. Parimala Kancharla",
-  location: "India",
-  // TODO: set once deployed, e.g. "https://shikhar.dev"
+  title: "M.Tech (Research) Student",
+  affiliation: "M.Tech (Research) Student, Computer Science and Engineering, IIT Mandi",
   url: "https://shikhar2004-prog.github.io/portfolio",
-  tagline: "Building Intelligent Systems. Advancing AI Research.",
-  subtitle:
-    "AI/ML Researcher | OCR & Document Intelligence | Graph Neural Networks | Multimodal & Medical AI",
   description:
-    "AI/ML researcher at IIT Mandi working on OCR verification, document intelligence, graph neural networks, multimodal AI and medical imaging.",
+    "M.Tech (Research) student at IIT Mandi. Working on OCR verification, document intelligence, graph neural networks and multimodal AI.",
   intro:
-    "I am a PhD student in Computer Science and Engineering at IIT Mandi, working under Dr. Parimala Kancharla, where I am exploring computational optimization and the medical domain. My work centres on making document recognition systems verifiable and reliable, using graph neural networks, weak supervision and statistical guarantees, and on trustworthy multimodal and medical AI. My research has earned a Best Paper Award at the BHASHA Workshop (AACL-IJCNLP 2025).",
+    "I am an M.Tech (Research) student in Computer Science and Engineering at IIT Mandi, India. I work on document AI and vision-language AI. I ask how we can trust the output of OCR systems and multimodal models, mostly without human labels. I use graph neural networks and weak supervision (learning from noisy, partial signals instead of clean labels). I have 7 accepted peer-reviewed papers, including a Best Paper Award at the BHASHA Workshop (AACL-IJCNLP 2025).",
 
-  // ----- Contact & social (fill these in) -----
   email: "s24130@students.iitmandi.ac.in",
   links: {
     googleScholar: "https://scholar.google.com/citations?user=hbCLNJEAAAAJ",
@@ -27,22 +15,5 @@ export const site = {
     linkedin: "https://linkedin.com/in/shikhar-dubey-94204b222",
   },
 
-  // CV served from /public. Replace public/cv.pdf with your real CV (keep the file name).
   cvPath: "/portfolio/cv.pdf",
-  cvFileName: "Shikhar_Dubey_CV.pdf",
-
-  // Set to false to hide every "to be added" placeholder once content is complete.
-  showPlaceholders: false,
 };
-
-export const navItems = [
-  { id: "about", label: "About" },
-  { id: "research", label: "Research" },
-  { id: "publications", label: "Publications" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
-  { id: "recognition", label: "Recognition" },
-  { id: "journey", label: "Journey" },
-  { id: "contact", label: "Contact" },
-] as const;
