@@ -6,6 +6,24 @@ import { experience, journey } from "@/content/profile";
 
 const accepted = publications.filter((p) => p.status === "accepted");
 
+const photos = [
+  {
+    src: `${site.basePath}/photos/mbcc-award.jpg`,
+    alt: "Shikhar Dubey receives the Research Paper Award at MBCC 2025, IIT Mandi",
+    caption: "Research Paper Award, MBCC 2025 (IIT Mandi). Paper: FOCUS, unsupervised OCR verification.",
+  },
+  {
+    src: `${site.basePath}/photos/bhasha-best-paper.jpg`,
+    alt: "Shikhar Dubey receives the Best Paper Award at the BHASHA Workshop, AACL-IJCNLP 2025",
+    caption: "Best Paper Award, BHASHA Workshop, AACL-IJCNLP 2025. Paper: Multi-Feature GCN for Hindi OCR verification.",
+  },
+  {
+    src: `${site.basePath}/photos/icvgip-workshop-talk.jpg`,
+    alt: "Shikhar Dubey gives a talk as Workshop Speaker at ICVGIP",
+    caption: "Workshop Speaker, ICVGIP. Talk on OCR verification pipelines and document intelligence.",
+  },
+];
+
 function Links({ items }: { items: (ReactNode | false | "" | undefined)[] }) {
   return (
     <>
@@ -85,6 +103,16 @@ export default function Home() {
       </section>
 
       <section>
+        <h2>Awards and Talks</h2>
+        {photos.map((photo) => (
+          <figure key={photo.src}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <figcaption className="muted small">{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </section>
+
+      <section>
         <h2>Education</h2>
         <ul>
           {journey.map((e) => (
@@ -108,6 +136,18 @@ export default function Home() {
           </p>
         ))}
       </section>
+
+      <footer>
+        <p className="muted small">
+          Visitors:{" "}
+          <img
+            className="badge"
+            src="https://visitor-badge.laobi.icu/badge?page_id=Shikhar2004-prog.portfolio&left_text=visitors"
+            alt="Number of portfolio visitors"
+            loading="lazy"
+          />
+        </p>
+      </footer>
     </main>
   );
 }

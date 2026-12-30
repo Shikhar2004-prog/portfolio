@@ -15,5 +15,6 @@ export const site = {
     linkedin: "https://linkedin.com/in/shikhar-dubey-94204b222",
   },
 
+  basePath: "/portfolio",
   cvPath: "/portfolio/cv.pdf",
 };
