@@ -1,39 +1,28 @@
-# Research portfolio — Next.js 16 · TypeScript · Tailwind v4 · Motion
+# Portfolio
 
-## Run locally on the machine
+A simple static site (Next.js, exported to HTML). One page: About, Papers, Projects, Education, Experience.
+
 ```bash
 npm install
-npm run dev          # http://localhost:3000
-npm run typecheck    # TypeScript
-npm run build && npm start   # production build
+npm run dev          # http://localhost:3000/portfolio/
+npm run typecheck
+npm run build        # writes out/
 ```
 
-## Where to edit (all content lives in `src/content/`)
+## Where to edit
 | File | What it controls |
 |---|---|
-| `site.ts` | Name, URL, email, Google Scholar / GitHub / LinkedIn, CV path, `showPlaceholders` |
-| `publications.ts` | Every paper. **To add one: copy an object, give it a new `id`, save.** Filters, counts, sorting update automatically |
-| `projects.ts` | Project cards + detail modals (problem, method, contributions, verified results, repo, optional `demo`) |
-| `profile.ts` | Research interests, skills, experience, awards, academic timeline |
+| `src/content/site.ts` | Name, title, affiliation, intro, email, links, CV path |
+| `src/content/publications.ts` | Papers. Status `accepted` papers appear in the list. |
+| `src/content/projects.ts` | Projects and their demo / code links |
+| `src/content/profile.ts` | Education timeline and experience |
+| `src/app/page.tsx` | Page layout |
+| `src/app/globals.css` | Plain styles |
 
-Conventions: an empty string `""` is a placeholder. Links render as disabled "to be added" chips until filled. Set `showPlaceholders: false` in `site.ts` to hide every placeholder once you're done.
+## Files served from `public/`
+- `cv.pdf` — CV
+- `papers/` — two paper PDFs
+- `demos/` — LOCUS and UDP-GAT demo pages
+- `photos/` — not used by the page
 
-Publication status values: `accepted`, `major-revision`, `under-review`, `submitted`, `ongoing`.
-
-## Live demos
-- LOCUS: `public/demos/locus/` → `/portfolio/demos/locus/index.html`
-- UDP-GAT (Hindi): `public/demos/udpgat/` → `/portfolio/demos/udpgat/index.html`
-
-Each demo is a self-contained static page (shown in an iframe on the site). Add a `demo` field in `src/content/projects.ts` to show one.
-
-## CV
-`public/cv.pdf` is generated from `scripts/make-cv.py` (`python3 scripts/make-cv.py`). Edit the script and re-run it to update the CV, keeping the file name `cv.pdf`.
-
-## Deploy (Vercel — recommended)
-1. Push to GitHub. 2. Import the repo at vercel.com/new (framework auto-detected). 3. Set `site.url` in `src/content/site.ts` to your final domain, redeploy.
-Any Node host works too: `npm run build && npm start`. For static hosting add `output: "export"` to `next.config.ts` (then remove the dynamic OG route or pre-render it).
-
-## Notes
-- Theme: dark by default, toggle persists in localStorage; no flash on load.
-- Animations respect `prefers-reduced-motion`; hero canvas pauses when off-screen.
-- Fonts (Geist) are bundled via the `geist` package — no external font requests.
+Deploy: push to `main`. GitHub Actions builds and publishes `out/` to GitHub Pages.
