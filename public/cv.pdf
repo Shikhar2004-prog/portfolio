@@ -1,139 +1,743 @@
-%PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%PDF-1.3
+%âãÏÓ
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R /F3 9 0 R
+/PageMode /UseNone
+/Pages 2 0 R
+/Type /Catalog
 >>
 endobj
 2 0 obj
 <<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+/Count 2
+/Kids [ 3 0 R 14 0 R ]
+/Type /Pages
 >>
 endobj
 3 0 obj
 <<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R ]
+/Contents 9 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 10 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
 >>
 endobj
 4 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (mailto:s24130@students.iitmandi.ac.in)
->> /Border [ 0 0 0 ] /Rect [ 48.18898 746.8101 173.0434 757.3701 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (mailto\072s24130\100students\056iitmandi\056ac\056in)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 48.18898 746.8101 173.0434 757.3701 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 5 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Shikhar2004-prog)
->> /Border [ 0 0 0 ] /Rect [ 180.3826 746.8101 207.7682 757.3701 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Shikhar2004\055prog)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 180.3826 746.8101 207.7682 757.3701 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 6 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://shikhar2004-prog.github.io/portfolio/)
->> /Border [ 0 0 0 ] /Rect [ 215.1074 746.8101 247.3858 757.3701 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057shikhar2004\055prog\056github\056io\057portfolio\057)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 215.1074 746.8101 247.3858 757.3701 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 7 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://scholar.google.com/citations?user=hbCLNJEAAAAJ)
->> /Border [ 0 0 0 ] /Rect [ 254.725 746.8101 315.3746 757.3701 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057scholar\056google\056com\057citations\077user\075hbCLNJEAAAAJ)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 254.725 746.8101 315.3746 757.3701 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 8 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://linkedin.com/in/shikhar-dubey-94204b222)
->> /Border [ 0 0 0 ] /Rect [ 322.7138 746.8101 355.9778 757.3701 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057linkedin\056com\057in\057shikhar\055dubey\05594204b222)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 322.7138 746.8101 355.9778 757.3701 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 9 0 obj
 <<
-/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+/Length 10539
 >>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.5 Tf 9 TL ET
+.603922 .647059 .694118 rg
+BT 1 0 0 1 48.18898 25.51181 Tm (Shikhar Dubey \267 CV) Tj T* ET
+BT 1 0 0 1 523.3191 25.51181 Tm (Page 1) Tj T* ET
+Q
+q
+1 0 0 1 48.18898 775.3701 cm
+q
+.121569 .164706 .266667 rg
+BT 1 0 0 1 0 2 Tm /F2 22 Tf 24 TL (SHIKHAR DUBEY) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 760.3701 cm
+q
+.203922 .313725 .478431 rg
+BT 1 0 0 1 0 2.8 Tm /F2 10.2 Tf 13 TL (M.Tech \(Research\) Student \267 Computer Science and Engineering \267 IIT Mandi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 757.3701 cm
+Q
+q
+1 0 0 1 48.18898 745.3701 cm
+q
+BT 1 0 0 1 0 3.2 Tm 12 TL /F1 8.8 Tf .203922 .313725 .478431 rg (s24130@students.iitmandi.ac.in) Tj .266667 .266667 .266667 rg ( \267 ) Tj .203922 .313725 .478431 rg (GitHub) Tj .266667 .266667 .266667 rg ( \267 ) Tj .203922 .313725 .478431 rg (Portfolio) Tj .266667 .266667 .266667 rg ( \267 ) Tj .203922 .313725 .478431 rg (Google Scholar) Tj .266667 .266667 .266667 rg ( \267 ) Tj .203922 .313725 .478431 rg (LinkedIn) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 739.3701 cm
+Q
+q
+1 0 0 1 48.18898 736.7701 cm
+q
+1.6 w
+1 J
+.121569 .164706 .266667 RG
+n 0 0 m 498.8976 0 l S
+Q
+Q
+q
+1 0 0 1 48.18898 715.7701 cm
+q
+.121569 .164706 .266667 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (RESEARCH SUMMARY) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 713.9701 cm
+q
+.8 w
+1 J
+.203922 .313725 .478431 RG
+n 0 0 m 498.8976 0 l S
+Q
+Q
+q
+1 0 0 1 48.18898 646.9701 cm
+q
+.133333 .133333 .133333 rg
+BT 1 0 0 1 0 52.8 Tm /F1 9.2 Tf 12.4 TL (M.Tech \(Research\) student in Computer Science and Engineering at IIT Mandi. My research asks how we can trust the) Tj T* -0.108098 Tw (output of document and vision-language AI without ground-truth labels. I use graph neural networks, weak supervision, and) Tj T* 0 Tw (statistical guarantees to verify OCR and multimodal outputs. I have 8 accepted peer-reviewed papers \(2025\2262027\),) Tj T* (including a Best Paper Award at AACL-IJCNLP 2025. I am especially interested in label-free learning, failure detection,) Tj T* (reliability, and computational optimization.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 640.9701 cm
+Q
+q
+1 0 0 1 48.18898 627.9701 cm
+q
+.121569 .164706 .266667 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (EDUCATION) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 626.1701 cm
+q
+.8 w
+1 J
+.203922 .313725 .478431 RG
+n 0 0 m 498.8976 0 l S
+Q
+Q
+q
+1 0 0 1 48.18898 581.9701 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 26.5 cm
+q
+.133333 .133333 .133333 rg
+BT 1 0 0 1 10 3 Tm /F2 9.2 Tf 12.2 TL (M.Tech \(Research\), Computer Science and Engineering) Tj T* ET
+Q
+Q
+q
+1 0 0 1 379.8425 26.5 cm
+q
+.266667 .266667 .266667 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.8 Tf 11.6 TL (Jan 2025 \226 present) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 13.5 cm
+q
+.266667 .266667 .266667 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.8 Tf 11.6 TL (Indian Institute of Technology \(IIT\) Mandi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 .5 cm
+q
+.266667 .266667 .266667 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.8 Tf 11.6 TL (CGPA 7.72 / 10. Coursework: Deep Learning, Digital Image Processing, Large Language Models, Generative AI.) Tj T* ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 48.18898 578.9701 cm
+Q
+q
+1 0 0 1 48.18898 539.7701 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 26.5 cm
+q
+.133333 .133333 .133333 rg
+BT 1 0 0 1 10 3 Tm /F2 9.2 Tf 12.2 TL (M.Tech \(Research\), Computer Science and Engineering) Tj T* ET
+Q
+Q
+q
+1 0 0 1 379.8425 26.5 cm
+q
+.266667 .266667 .266667 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.8 Tf 11.6 TL (Jul 2024 \226 Dec 2024) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 13.5 cm
+q
+.266667 .266667 .266667 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.8 Tf 11.6 TL (Indian Institute of Technology \(IIT\) Tirupati) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 .5 cm
+q
+.266667 .266667 .266667 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.8 Tf 11.6 TL (SGPA 8.00 / 10. Coursework: Machine Learning, Industrial Data Science.) Tj T* ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 48.18898 536.7701 cm
+Q
+q
+1 0 0 1 48.18898 497.5701 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 26.5 cm
+q
+.133333 .133333 .133333 rg
+BT 1 0 0 1 10 3 Tm /F2 9.2 Tf 12.2 TL (B.Tech, Computer Science and Information Technology) Tj T* ET
+Q
+Q
+q
+1 0 0 1 379.8425 26.5 cm
+q
+.266667 .266667 .266667 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.8 Tf 11.6 TL (2020 \226 2024) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 13.5 cm
+q
+.266667 .266667 .266667 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.8 Tf 11.6 TL (MJP Rohilkhand University, Bareilly) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 .5 cm
+q
+.266667 .266667 .266667 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.8 Tf 11.6 TL (CGPA 8.38 / 10.) Tj T* ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 48.18898 494.5701 cm
+Q
+q
+1 0 0 1 48.18898 482.9701 cm
+q
+BT 1 0 0 1 0 2.8 Tm 11.6 TL /F2 8.8 Tf .266667 .266667 .266667 rg (GATE 2024 \(Computer Science and Engineering\)) Tj /F1 8.8 Tf ( \227 Qualified) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 478.9701 cm
+Q
+q
+1 0 0 1 48.18898 465.9701 cm
+q
+.121569 .164706 .266667 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (RESEARCH EXPERIENCE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 464.1701 cm
+q
+.8 w
+1 J
+.203922 .313725 .478431 RG
+n 0 0 m 498.8976 0 l S
+Q
+Q
+q
+1 0 0 1 48.18898 446.7701 cm
+q
+.133333 .133333 .133333 rg
+BT 1 0 0 1 0 3.2 Tm /F2 9.2 Tf 12.4 TL (Project Associate \227 BharatGen Project, IIT Mandi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 433.1701 cm
+q
+.266667 .266667 .266667 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.8 Tf 11.6 TL (February 2025 \226 April 2026) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 432.1701 cm
+Q
+q
+1 0 0 1 48.18898 407.7701 cm
+q
+BT 1 0 0 1 0 15.2 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+.133333 .133333 .133333 rg
+BT 1 0 0 1 10 15.2 Tm /F1 9.2 Tf 12.2 TL (Built FOCUS, an unsupervised OCR verification pipeline that combines Tesseract OCR, ResNet-50 visual features, and) Tj T* (a multi-LLM ensemble with human adjudication. Accepted at MBCC 2025; received the Research Paper Award.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 381.8701 cm
+q
+BT 1 0 0 1 0 15.2 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+.133333 .133333 .133333 rg
+BT 1 0 0 1 10 15.2 Tm /F1 9.2 Tf 12.2 TL (Benchmarked frontier LLMs on low-resolution text-image OCR verification. Measured consistency, hallucination rates,) Tj T* (and ensemble calibration gains.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 355.9701 cm
+q
+BT 1 0 0 1 0 15.2 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+.133333 .133333 .133333 rg
+BT 1 0 0 1 10 15.2 Tm /F1 9.2 Tf 12.2 TL (Extended a multi-feature graph convolutional network \(GCN\) for Hindi OCR post-correction to English in an) Tj T* (unsupervised way. Received the Best Paper Award at the BHASHA Workshop, AACL-IJCNLP 2025.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 350.4701 cm
+Q
+q
+1 0 0 1 48.18898 337.4701 cm
+q
+.121569 .164706 .266667 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (SELECTED PROJECTS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 335.6701 cm
+q
+.8 w
+1 J
+.203922 .313725 .478431 RG
+n 0 0 m 498.8976 0 l S
+Q
+Q
+q
+1 0 0 1 48.18898 294.0701 cm
+q
+BT 1 0 0 1 0 27.4 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 27.4 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (LOCUS \227 OCR verification by local optimality over counterfactual string graphs.) Tj /F1 9.2 Tf ( Asks whether an OCR string is) Tj T* (the best explanation of its image among confusable alternatives. Average macro-F1 0.954 across five benchmarks with) Tj T* (25 labelled words per class. Includes a no-install live demo.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 255.9701 cm
+q
+BT 1 0 0 1 0 27.4 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 27.4 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (UDP-GAT \227 Unsupervised OCR verification with data programming and graph attention.) Tj /F1 9.2 Tf ( Catches real-word) Tj T* (errors in low-resolution Hindi OCR. F1 0.965 when fully supervised; catches 84% of errors without labels. Includes a) Tj T* (no-install live demo.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 230.0701 cm
+q
+BT 1 0 0 1 0 15.2 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 15.2 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (DiffPure-Reg \227 Diffusion-based purification for robust medical regression.) Tj /F1 9.2 Tf ( Reduces adversarial MAE on chest) Tj T* (X-ray regression by 64% \(56.67 to 20.05 years\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 216.3701 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 3 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (Cervical spine fracture detection.) Tj /F1 9.2 Tf ( ViT-Base/16 on CT slices with Attention Rollout heatmaps. 98.6% test accuracy.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 210.8701 cm
+Q
+q
+1 0 0 1 48.18898 197.8701 cm
+q
+.121569 .164706 .266667 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (PUBLICATIONS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 196.0701 cm
+q
+.8 w
+1 J
+.203922 .313725 .478431 RG
+n 0 0 m 498.8976 0 l S
+Q
+Q
+q
+1 0 0 1 48.18898 179.4701 cm
+q
+.266667 .266667 .266667 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.8 Tf 11.6 TL (Accepted / published) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 178.4701 cm
+Q
+q
+1 0 0 1 48.18898 154.0701 cm
+q
+BT 1 0 0 1 10 15.2 Tm 12.2 TL /F1 9.2 Tf .133333 .133333 .133333 rg (1. ) Tj /F2 9.2 Tf (LOCUS: Verifying OCR by Local Optimality over Counterfactual String Graphs.) Tj /F1 9.2 Tf ( ) Tj /F3 9.2 Tf (Journal of Innovative Image) Tj T* (Processing \(JIIP\)) Tj /F1 9.2 Tf (, 2026.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 128.1701 cm
+q
+BT 1 0 0 1 10 15.2 Tm 12.2 TL /F1 9.2 Tf .133333 .133333 .133333 rg (2. ) Tj /F2 9.2 Tf (Multi-Feature Graph Convolutional Network for Hindi OCR Verification.) Tj /F1 9.2 Tf ( ) Tj /F3 9.2 Tf (BHASHA Workshop, AACL-IJCNLP) Tj T* (2025.) Tj /F1 9.2 Tf ( ) Tj /F2 9.2 Tf (Best Paper Award.) Tj /F1 9.2 Tf ( DOI: 10.18653/v1/2025.bhasha-1.1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 102.2701 cm
+q
+BT 1 0 0 1 10 15.2 Tm 12.2 TL /F1 9.2 Tf .133333 .133333 .133333 rg (3. ) Tj /F2 9.2 Tf (FOCUS: Facilitating Low-Resolution OCR Confirmation with Unsupervised Systems.) Tj /F1 9.2 Tf ( ) Tj /F3 9.2 Tf (MBCC 2025, IIT Mandi.) Tj /F1 9.2 Tf  T* /F2 9.2 Tf (Research Paper Award.) Tj /F1 9.2 Tf ( DOI: 10.1007/978-3-032-19966-9_10) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 76.37008 cm
+q
+BT 1 0 0 1 10 15.2 Tm 12.2 TL /F1 9.2 Tf .133333 .133333 .133333 rg (4. ) Tj /F2 9.2 Tf (UDP-GAT: Unsupervised OCR Verification via Data Programming and Graph Attention Networks.) Tj /F1 9.2 Tf ( ) Tj /F3 9.2 Tf (VISAPP) Tj T* (2027.) Tj /F1 9.2 Tf ( DOI: 10.5281/zenodo.25424994) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 50.47008 cm
+q
+BT 1 0 0 1 10 15.2 Tm 12.2 TL /F1 9.2 Tf .133333 .133333 .133333 rg (5. ) Tj /F2 9.2 Tf (Right Answer, Wrong Pixels? \227 Matched-Twin Counterfactuals for Measuring and Training Evidence Use in) Tj T* (Vision-Language Models.) Tj /F1 9.2 Tf ( ) Tj /F3 9.2 Tf (VISAPP 2027.) Tj /F1 9.2 Tf ( DOI: 10.5281/zenodo.25422712) Tj T* ET
+Q
+Q
+ 
+
+endstream
 endobj
 10 0 obj
 <<
-/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R ] /Contents 15 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 14 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/F1 11 0 R
+/F2 12 0 R
+/F3 13 0 R
 >>
 endobj
 11 0 obj
 <<
-/Contents 16 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 14 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 12 0 obj
 <<
-/PageMode /UseNone /Pages 14 0 R /Type /Catalog
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 13 0 obj
 <<
-/Author (Shikhar Dubey) /CreationDate (D:20261230085017+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261230085017+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (Shikhar Dubey - CV) /Trapped /False
+/BaseFont /Helvetica-Oblique
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 14 0 obj
 <<
-/Count 2 /Kids [ 10 0 R 11 0 R ] /Type /Pages
+/Contents 15 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 10 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
 >>
 endobj
 15 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 3412
+/Length 5178
 >>
 stream
-Gb"/)>BALj&q801ka,4:[Z%<8'lk@=0uc+X8-n.DZW40^)T7.Q((r\RRJ?^Vm263RCp92Cal[$&8dNjY]'&DIY:hX3'E8XBDm0:&S&4Cn!File!Q6]4Qk#cJIIj'i`?!iTeZF"7h=++MD-:7kNc2LGr+nHJZp61m"/OT*Bc3_sC:D!!%2WprR'*):$2Ijt"e93]p&MRfk<o!m>F9kol/1"IPmq!A2Jgegq\tLXOo_OEnIbGA,1H9l_tHfVkJQ$YZ&%_>U-r_^JRNj!j$-Go"A;<G]s,<#:fnWl`oO0"c`>>.c>V!Ss4S-6=L;^A79]pr2R.\R"iKk7N_Q+&2Hj>D`&)L-fNS4"R'IifgW#UP7R[mF^4f.IbupPPpa)t`Q8/K)J?q4C5iXlsi['X''0KU`X8;cD%.Oh2E<=`F:N1Q0;akp!*4DP,<5(39^=,sb>JP4uTHPnBf]GD/IOJoLT!"<T"q:t^CONZ-Hi0iacd,ZD4"fWXVcVR<[<<K8,$cH+:L6c/,[!SFD&=T3'sG%2JB)kMhN)Fhh/9u8FPAVLdceX=@"XB?Ns=52nkH4[=Fnpj0515(IYhHQ<!2,\"OrH7`D'q%\<XiIpEmT!\9eCCS)LS-XqSCb2VL5%>2']3!Vi]kkW)slIq#H#Gl7C4KPnm@"PO#:=?/qp,_mS(JB'<A"&4!X@)2747'R8!Gpab/2R$U$ckoZCaV<0bD..7L"u0=/*c&?<7ZsSr$'GJ9P9='Yq+B4$QTU+o&WN-F,482J2EVFg2(V1Z`UbGERt_L%)2k9kIE3\O>BClPbVDI/r(&c'\<A;=$,$G/XdR8>4]*E3lBk`aRF7>CPR$t+8ea*W)3^./E/t614MZa?==^i&U6MjE3NgP*f>9n$cbKc("DjX73NNgiVI9.gD:CM%U*YD.R?i28=WW%g[r5'N.PuAi7+ki*$>0e+)Q>*WZ_:j2T^Hp5K4b.pqgL4#[>,Ad=2<mc"e8'0"540cKhnF"1nR76\Ia]cKN<qLk7^ro*bBr>S>@c-'b$pd_'2We4Q>UX`WcK]J#ZPKK<Facr%J$!GW?[)a"4psn,gejF6E!$f\ZEu[kmE$G[Efsb;73MN)[8T.Ru;fmJJ*<;DRhd/F0+Skr_)V=+iMMAT-P["h/V*\5-E>l(cnaIbSNr#YIP)UC$'rEDiTRUA/*[G`C4G>T$L'^fo,US0$2]s4Z?]S3.D?8(L$&r>6bC78O]s.*1Bn8sWRb2NZ[T&>(V&9R'!c\sK0%QHQuGVolX!>+(IGn^fi^B5A$0160]VP,B.^rKSSHO[oO#V7naY!j<$@S2j:*aGhQda^QSNGjcB,5)nH\7t''/4Wh]sVLJRFc<eEAZUd*gP<8Y%$hUo8bhK%#A8?:NTB#DSjmXk>1_2SDO9Qk3WoEVp"KWdMjuPK".G^HcCRhq5KcXLW['<j6?T[kIG31%KgQ*/-=QqAAZ/8?#ATV05GN5=[_Sb[ON0B>nGG.@_-:Ta(;O8nH<%s=Ycqi`eQ=77C\#o+K:>75RlgTLl<N-rJl*FBa@[?1<^!"^.=0PH[,sJtiX%uVRZ"at)+$O9niX=&o0:,_b9Bj=`gfH*)b!)s%kGU?-pYL+@273"G+'JY*NjmW!en`fnl,Pt6jII29ps3'G6V#9%Mg_C>D4%X@S!4Uc3tr&t^1L:'fQJ!`muNA72A=_$4]H1-c<>1Xp:NH_=J\3:(RTXTeig.>qmX"K<GD:hp<^;q^9=qB;ouVP>o!!b\2,2&E:KWK1Jo/,AF[+c`/[OaNk14gp/86kR]j!V_@2ccf\KuB28_'[8R4rieBlkC`!Kg;o:DdQf2UQ[`ZZlM9sK>7Hi7`4jumF"0GjkL-!SV<VOM-&ZPBK,kF]#gbU"4Tfs[h-G^.g,C4lJFm<cX1;s1/XLM\>;D*r+2I5^d_X^BaNaF)s(ME<r_66pQnnSj;Q">i]7Cp7?78X*osV<gk/jLW3WCcqlTN(UI0C6N/LZ0@8N9LL$^i`X(Wgr(&"BW.JaODdeP"N[PuOfqte*m6V&]'ciqn4S;dqgpNGQ!Y9o=?((NP<l#4$Z($^),*_jh=k#t@U0(;*19HP]hW+l$ka`S0ngO_@&f*o%+T0HQ8?Y&?BB$fK7TUuET9EM'Rfq[1V)ed+)3bL-L6knj-;[f0JQ!Y6WgeaQO@+EfhHdF??b*bLXGn72?%Ml6V#lg]H<O+/1bMZ,8H-?ZIcRtjM'MgGM>/_,u$S4iBXYfSh6QgnE^0#51n/hW1&*"Jh,2F1Gqd/+:B^B<D>urbal6Ldu*lY0Iu$PfRs\38grOtJr43N/0.`9h+W)=qm)5q_%>7QnPhhM13Af>,8__b9N&hA1dWd'h6fmdD,a4]>L>\]9iSnbg9(PCS!:-RXo3(ZDGl[J.2sk?a+9A1O[RD>W.5-t.b3TX%j!Iu:l(;^1/WoS#*IVXc;mMr5d6:?dP'P^2s6q_<l2BdgcV'kFj?MXp2V_t[.nC4-aLhK3JYur.;h'Hh=H7O9nO!s'T>LU"`oMb'-\#d:M'9!9M'I5j9G9^j[h0X1,[J8C&0n<N-tAco:'ci@a".(]UXP>`[lgnX&3a*=Cco"Z8nFP^=&tCI'FMsEbUQe1:O?rP3H$P1THDGc74QKksZjRoc@S]k'G$#fM\ZQfg0,.ffTWVNcW`^;E]1?G'^/^:hD,rP`7nsJj*0-;RGGWNG]]<LX`@[Q\@uAn::1r]R<uhHK#rn7J_>?gYW!W=1P*C:9IU]\kn+GhYVs.8:KRIjr#)uP^!PKmM'3M'sp$Q3no2%hEHg].u.4`XQURn))IBK)jXoG1E$B6$@A_*SlqAP#8`K1?`?o;5:qq6c3F7Fj[5#d9\Nf!Y$O=;'>Ig)3kg*t;g&PH(f<(hK%67l&ARmcECAS,Q,>m[+Eb>\(f7_Ll-+DRn.%YH2gC5'($/q]%Wpk5n0mmPpG;gpcf1;314O;_0!AM-RF#lq(<FF6Eh?._op!09N8:i^3T@X-+&rLugO2h=cWnB@M:JU_nZRP=FTBCS0'=mFEaIdW=B3Q?pI.*W?cISqp.R@5H`epW<AS33IV?'YdZ82D"4*KekeC'T9Nn$'TAGc1^%X(R18IWRO;\<W&`)%rJ:535(V(Jlcp5:<76JtE#$=NWGI<+@)f;n=g\J)9f=c3;npl_bWg5$!F+MJ-l,duRR];[oLB`N22bj=ZmC/O-e$Q5(Bt$7/g&<oblhmKAb)g6$'k):r^g:!#n"*R><R6DH:@iZBUIRa_*\"]@=%#V3$[h583hnjApRf:M[9DY`0,>r,`3<LeEn]p@PPO#R&`(:;.ZEcr(rq"AVU11]L5?T=6`<1]`4o^!qY.XE)sZF+hOJKU0:l-7=DCIMa":LtVh/s^;@%UCI'.,82j+4!9a*`B^H1rL2/%Efi@E<aHt#6*)rCK/Gs+ej~>endstream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.5 Tf 9 TL ET
+.603922 .647059 .694118 rg
+BT 1 0 0 1 48.18898 25.51181 Tm (Shikhar Dubey \267 CV) Tj T* ET
+BT 1 0 0 1 523.3191 25.51181 Tm (Page 2) Tj T* ET
+Q
+q
+1 0 0 1 48.18898 774.9701 cm
+q
+BT 1 0 0 1 10 15.2 Tm 12.2 TL /F1 9.2 Tf .133333 .133333 .133333 rg (6. ) Tj /F2 9.2 Tf (Pixels over Priors \(PoP\): Debiasing Vision-Language Readers of Degraded Devanagari Words.) Tj /F1 9.2 Tf ( ) Tj /F3 9.2 Tf (VISAPP 2027.) Tj /F1 9.2 Tf  T* (DOI: 10.5281/zenodo.25422719) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 749.0701 cm
+q
+BT 1 0 0 1 10 15.2 Tm 12.2 TL /F1 9.2 Tf .133333 .133333 .133333 rg (7. ) Tj /F2 9.2 Tf (Learning Whom to Trust: Label-Free Anchored Aggregation of Radiology Report Metrics.) Tj /F1 9.2 Tf ( ) Tj /F3 9.2 Tf (HEALTHINF 2027.) Tj /F1 9.2 Tf  T* (DOI: 10.5281/zenodo.25469860) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 723.1701 cm
+q
+BT 1 0 0 1 10 15.2 Tm 12.2 TL /F1 9.2 Tf .133333 .133333 .133333 rg (8. ) Tj /F2 9.2 Tf (Spectral Dilution and Sparse-Evidence Readout on Relational Line Graphs: A Mathematical Analysis of ) Tj T* /F2 9.2 Tf (Label-Efficient OCR Verification. ) Tj /F3 9.2 Tf (Annals of Mathematics and Computer Science \(AMCS\), 2026. ) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 719.6701 cm
+Q
+q
+1 0 0 1 48.18898 708.0701 cm
+q
+BT 1 0 0 1 0 2.8 Tm 11.6 TL /F1 8.8 Tf .266667 .266667 .266667 rg (Four more manuscripts are under review or in revision. They include the journal version of UDP-GAT at ) Tj /F3 8.8 Tf (IET Image Processing) Tj /F1 8.8 Tf (.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 704.0701 cm
+Q
+q
+1 0 0 1 48.18898 691.0701 cm
+q
+.121569 .164706 .266667 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (AWARDS AND HONOURS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 689.2701 cm
+q
+.8 w
+1 J
+.203922 .313725 .478431 RG
+n 0 0 m 498.8976 0 l S
+Q
+Q
+q
+1 0 0 1 48.18898 672.0701 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 3 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (Best Paper Award) Tj /F1 9.2 Tf ( \227 BHASHA Workshop, AACL-IJCNLP 2025.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 658.3701 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 3 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (Research Paper Award) Tj /F1 9.2 Tf ( \227 MBCC 2025, IIT Mandi \(FOCUS\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 644.6701 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 3 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (Workshop Speaker) Tj /F1 9.2 Tf ( \227 ICVGIP, IIT Mandi.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 618.7701 cm
+q
+BT 1 0 0 1 0 15.2 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 15.2 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (Competitive programming) Tj /F1 9.2 Tf ( \227 CodeChef 4-Star; Global Rank 9 in a CodeChef Starter Contest; LeetCode rating 1711) Tj T* (\(top 11%\); 500+ problems solved.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 605.0701 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 3 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (National Science Olympiad) Tj /F1 9.2 Tf ( \227 City Rank 1.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 599.5701 cm
+Q
+q
+1 0 0 1 48.18898 586.5701 cm
+q
+.121569 .164706 .266667 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (SKILLS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 584.7701 cm
+q
+.8 w
+1 J
+.203922 .313725 .478431 RG
+n 0 0 m 498.8976 0 l S
+Q
+Q
+q
+1 0 0 1 48.18898 567.5701 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 3 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (Languages:) Tj /F1 9.2 Tf ( Python, C, C++, R) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 553.8701 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 3 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (Machine learning:) Tj /F1 9.2 Tf ( PyTorch, Hugging Face Transformers, scikit-learn, torchvision) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 527.9701 cm
+q
+BT 1 0 0 1 0 15.2 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 15.2 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (Research areas:) Tj /F1 9.2 Tf ( Graph Neural Networks, Vision Transformers, Diffusion Models, LLMs, OCR, Weak Supervision and) Tj T* (Data Programming, Adversarial ML, Medical Imaging) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 514.2701 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL .133333 .133333 .133333 rg (\177) Tj ET
+BT 1 0 0 1 10 3 Tm 12.2 TL /F2 9.2 Tf .133333 .133333 .133333 rg (Tools:) Tj /F1 9.2 Tf ( OpenCV, Tesseract OCR, NumPy, Pandas, Matplotlib, Seaborn, Git, GitHub, LaTeX) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 508.7701 cm
+Q
+q
+1 0 0 1 48.18898 495.7701 cm
+q
+.121569 .164706 .266667 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (RESEARCH INTERESTS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 493.9701 cm
+q
+.8 w
+1 J
+.203922 .313725 .478431 RG
+n 0 0 m 498.8976 0 l S
+Q
+Q
+q
+1 0 0 1 48.18898 464.1701 cm
+q
+.133333 .133333 .133333 rg
+BT 1 0 0 1 0 15.6 Tm /F1 9.2 Tf 12.4 TL (Trustworthy and label-free learning. Verification and failure detection for OCR and vision-language models. Weak) Tj T* (supervision and statistical guarantees. Medical AI. Computational optimization.) Tj T* ET
+Q
+Q
+ 
+
+endstream
 endobj
 16 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1735
+/Author (Shikhar Dubey)
+/CreationDate (D\07220261230085017\05300\04700\047)
+/Creator (\050unspecified\051)
+/Keywords ()
+/ModDate (D\07220261230085017\05300\04700\047)
+/Producer (ReportLab PDF Library \055 \050opensource\051)
+/Subject (\050unspecified\051)
+/Title (Shikhar Dubey \055 CV)
+/Trapped /False
 >>
-stream
-Gb!$GhfId8&BE]"=6rRm8<;trJ)]5s0hL;<#R+S`#@8)UTSmYa=\bF_laq0k+b<nSBfZpKfN=GNm74eG?%kTQ^U-,K;Ll(j5$q-Z(;pTR%WNVOi&j4"o4W3c-a'upCta`tZ3/8Oi]2J2%Ib>sPdWk0bl`&D]$i"5h%&.H\\uJA']KfFPEiX^0a6CmQ9W79npC_HO!4K4nZQQkSH3!=-8l=sb5k(Kahc\VicgpUhE-/C+bAOFB]#!k<=arlQWRiJC70-B=r<@LGX?9=ffQ5\1ctj$><cIs<VOL(r5Fj>j?6Qu;F7B'VN$]X9oi)DbARR-7CIkbOUISJ6nDOXB(f`[jrD"U"a4'!]U7`?H^:o_;Z^j4Rce5QY3j^We_BJ.bB8<_)3)FH=oM`O"/jP[lCXfi`3n=ko+.G7\KmL,=I)a8(Bb7)F99m:?\\O\L(S&J1RN&\1'K6Q<^j/e+_%oC3OqtV6RSA*Ud@\Ej\kUpdtlK")md):M-N4gd^<$m#$`Z5Ws,\NhML5uIsCMPq0>9\CXqC!I_4Q_\:\W?G1%..Ug;uV`2iC99bZNo4T+u$B7oqFgiH#K'Vm91nsL,+SHHdq,"%Cn`U<t[!3&4ojb<4t!q?Ub;.R#/QugV)%c:ik16qpOFhU0?XZJSSm)6^31Wmt$)ZB7EqPj#OOchMl)lMTaX?)I^^oUqej)>7gm/SB\U99:B6]DS$4!\.=F:Cn'F(R!sOg>MI7d$X)mS9E2lpC/UGkGo9WA-tdIJQ']2EYB>Y=HObBVJ4<hf=9-IbV+VN%^6tEekF"!*KH=LDL7jhAY8Zr3r35IPRZ,5\!2"Gs;\G.J<YfU6i_h2a]_5Y>lrpcZlU$`7F-CSHl%Sqa!,/AV%0oB@?)_'t_XjEnuCD-]Cgs?c-;OC6`#@'>1b@X:GVGb]D:7fr>74_-%V@"ui75O(#i0\\RiVE><ql9TSL9n69)tq,e?2`J)F&ZTG>H+OCY&0DhLboBR7\35dmpFHpt)a6rm?<m1,3VJE>g2H%.f'%;&nmcrV$!hl.UE5`XOS4kb<?f3]%\#?B<QJGt4KeglDqj8ECSLTkl``W*>&a.m'"beB91F2WBXU$h^%?1`\kqCNG0As9BT?MCp';"?JbN,8@lbKr5+&m'2AWfP]PF:@^N5JZdR'$U>/(d1^+.oL[3d.8*3Bt\D*_t=4a%S;bXWKthZAXLaH2hAtE<CR.Y)fsJ<HXh(m]Z-D;6ON]KFn/II;6XoT0^&;5l;.,k^^oY,3+c$lJ@0e`Y*>d'7.W<B`e<d@0FN+AbeZm'W\Mdj>1d'oLV&8'?b"Ss&@=p@,ot:rIH8<Rq&^DAV^3B;R,m%L:g>2&4<TB9KHp+p0"RYFi@fePjJQPdKEdKBRn.(E86*cb[)tP0U"`+"&)TsJaG5;9LW/W4B=4Y;\A%2%:;2QR^h1@M])LP`G_"DISSa6m1bU'aX^jMP=):PeiX>DRh0(4cP;r6-ZHsI*Bc<c#g29<@1JZ2-W2>O[L!VmDPcmF9;0NrYJA_F`Vbc8JF)IcJ%1,"G6RP%$hO.@Eo%[h4m3F:F1d<ELpTg-SbRJ[O`l?-cGobK<SImeYO\C3nsLb(>$5aB0hV*'dC;.]jkb;lp=>K;&\-sq/C:$^-4jS$6rMt*ER$G6Q)tm'B)Tob:D%Z2<<(K>bO?]e9Pn8fIi2IPCE,OiA^oXJ(o`sFI&Mpu:7m'9YR4[tJ%=,S'gKjaf9mY>rW\`FK`V~>endstream
 endobj
 xref
 0 17
 0000000000 65535 f 
-0000000061 00000 n 
-0000000112 00000 n 
-0000000219 00000 n 
-0000000331 00000 n 
-0000000520 00000 n 
-0000000707 00000 n 
-0000000904 00000 n 
-0000001109 00000 n 
-0000001308 00000 n 
-0000001423 00000 n 
-0000001671 00000 n 
-0000001877 00000 n 
-0000001947 00000 n 
-0000002233 00000 n 
-0000002301 00000 n 
-0000005805 00000 n 
+0000000015 00000 n 
+0000000083 00000 n 
+0000000149 00000 n 
+0000000391 00000 n 
+0000000595 00000 n 
+0000000800 00000 n 
+0000001021 00000 n 
+0000001250 00000 n 
+0000001473 00000 n 
+0000012065 00000 n 
+0000012120 00000 n 
+0000012228 00000 n 
+0000012341 00000 n 
+0000012457 00000 n 
+0000012659 00000 n 
+0000017890 00000 n 
 trailer
 <<
-/ID 
-[<b6f9bd5582def39c98b5e51aab4bf6ae><b6f9bd5582def39c98b5e51aab4bf6ae>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 13 0 R
-/Root 12 0 R
 /Size 17
+/Root 1 0 R
+/Info 16 0 R
+/ID [ <b6f9bd5582def39c98b5e51aab4bf6ae> <b6f9bd5582def39c98b5e51aab4bf6ae> ]
 >>
 startxref
-7632
+18215
 %%EOF
