@@ -6,7 +6,7 @@ export const site = {
   description:
     "M.Tech (Research) student at IIT Mandi. Working on OCR verification, document intelligence, graph neural networks and multimodal AI.",
   intro:
-    "I am an M.Tech (Research) student in Computer Science and Engineering at IIT Mandi, India. I work on document AI and vision-language AI. I ask how we can trust the output of OCR systems and multimodal models, mostly without human labels. I use graph neural networks and weak supervision (learning from noisy, partial signals instead of clean labels). I have 7 accepted peer-reviewed papers, including a Best Paper Award at the BHASHA Workshop (AACL-IJCNLP 2025).",
+    "I am an M.Tech (Research) student in Computer Science and Engineering at IIT Mandi, India. I work on document AI and vision-language AI. I ask how we can trust the output of OCR systems and multimodal models, mostly without human labels. I use graph neural networks and weak supervision (learning from noisy, partial signals instead of clean labels). I have 8 accepted peer-reviewed papers, including a Best Paper Award at the BHASHA Workshop (AACL-IJCNLP 2025).",
 
   email: "s24130@students.iitmandi.ac.in",
   links: {

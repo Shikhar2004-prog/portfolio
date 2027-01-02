@@ -87,10 +87,11 @@ export const publications: Publication[] = [
   {
     id: "spectral-dilution",
     title: "Spectral Dilution and Sparse-Evidence Readout on Relational Line Graphs: A Mathematical Analysis of Label-Efficient OCR Verification",
-    authors: ["Shikhar Dubey"],
+    authors: ["Sanhita Saxena", "Shikhar Dubey", "Vikash Tripathi", "Syed Abbas"],
     venue: "Annals of Mathematics and Computer Science (AMCS)",
     year: 2026,
-    status: "submitted",
+    status: "accepted",
+    note: "Accepted at AMCS",
     areas: ["OCR", "Graph Neural Networks", "Machine Learning"],
     abstract:
       "A mathematical analysis of label-efficient OCR verification on relational line graphs, studying spectral dilution of graph message passing and sparse-evidence readout.",
